@@ -50,10 +50,13 @@ The 2012 package was reported at ~$3bn across six contracts over ~15 years, impl
 **1. Enrichment is the only stage that is concentrated, slow to substitute, and legally closed to domestic solution.**
 Conversion is comparably concentrated but can in principle be contracted around or inventoried. Fabrication is being addressed. Mining is a commodity. Enrichment is where a disruption cannot be engineered away on any timescale shorter than half a decade — and where the UAE's own policy commitments remove the domestic option entirely.
 
-**2. The Western enrichment pipeline is sized to do one job, not two.**
+**2. The UAE sits in the only bloc with demand and no supply — and it is queuing behind the United States.**
+On the regional balance, Rest of World has **10M SWU/yr of demand and zero supply**. Russia's +22M SWU surplus is being legislated away from Western-aligned buyers; China's +3M SWU is captive to explicit self-sufficiency policy. **Europe's +8M SWU is the only genuinely contestable pool in the world — and the United States alone is short 10M SWU.** The Rest of World's demand and the US deficit are competing for the same European surplus, and the US has a decade's head start on contracting it, backed by $2.7bn of DOE task orders and >$8bn of private capital at Urenco USA.
+
+**3. The Western enrichment pipeline is sized to do one job, not two.**
 Announced and funded Western additions total roughly 7.1 MSWU through 2036 (Urenco 4.6, Orano GB II +2.5). Analysts put new capacity needed for **growth alone** at ~7 MSWU by 2035. Separately, Russia currently supplies ~3.3 MSWU/yr to the US and ~2.7 MSWU/yr to the EU — ~6 MSWU/yr that Western policy intends to displace. The funded pipeline approximately covers growth **or** Russian displacement, not both. A late, unaligned buyer competes for capacity that is already spoken for.
 
-**3. Capacity is allocated to those who commit early, and the UAE has no disclosed position in the current allocation round.**
+**4. Capacity is allocated to those who commit early, and the UAE has no disclosed position in the current allocation round.**
 This is the operative point. Urenco's expansions are "supported through long-term contract commitments by U.S. nuclear utilities" (Riedel, Urenco). Centrus holds $2.3bn of utility purchase commitments *contingent on securing financing*. Urenco's order book stands at €27.3bn at H1 2026, up 28% in six months. The capacity being built through 2036 is being allocated **now**, and allocation is going to parties who bring capital or long-dated commitment. A buyer who arrives in 2030 with a tender document arrives after the queue has formed.
 
 ## 5.5 What this does and does not establish
