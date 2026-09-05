@@ -1,0 +1,1079 @@
+<title>The Cask Oligopoly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --ground:#EFF1F2; --surface:#FFFFFF; --surface-2:#F7F8F9; --rule:#D4DADE; --rule-soft:#E4E8EB;
+  --ink:#12181C; --ink-2:#3D474E; --ink-3:#67737B;
+  --primary:#1A5A8A; --primary-soft:#E8F0F6; --primary-line:#B9D2E4;
+  --amber:#A86B12; --amber-soft:#FAF0DE; --amber-line:#E6CFA4;
+  --green:#1E7A56; --green-soft:#E4F2EB; --green-line:#AFD8C6;
+  --red:#B02A20; --red-soft:#FBE9E7; --red-line:#EBBBB5;
+  --grey:#667079; --grey-soft:#EEF0F2;
+  --s1:#0F3F63; --s2:#1A5A8A; --s3:#4C89B4; --s4:#96B9D2; --s5:#C9D5DD; --on-s1:#FFFFFF;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ground:#0D1215; --surface:#141A1E; --surface-2:#1A2126; --rule:#2C363C; --rule-soft:#222A30;
+  --ink:#E7ECEF; --ink-2:#B3BEC5; --ink-3:#7E8B94;
+  --primary:#74B4DE; --primary-soft:#12293A; --primary-line:#2A4E69;
+  --amber:#DFA23F; --amber-soft:#2E2413; --amber-line:#5C4820;
+  --green:#52BC89; --green-soft:#12291F; --green-line:#255140;
+  --red:#EE8375; --red-soft:#2E1917; --red-line:#5E302B;
+  --grey:#98A3AB; --grey-soft:#1E262B;
+  --s1:#B9D6EA; --s2:#74B4DE; --s3:#4784AE; --s4:#2E5673; --s5:#25313A; --on-s1:#0D1215;
+}}
+:root[data-theme="dark"]{
+  --ground:#0D1215; --surface:#141A1E; --surface-2:#1A2126; --rule:#2C363C; --rule-soft:#222A30;
+  --ink:#E7ECEF; --ink-2:#B3BEC5; --ink-3:#7E8B94;
+  --primary:#74B4DE; --primary-soft:#12293A; --primary-line:#2A4E69;
+  --amber:#DFA23F; --amber-soft:#2E2413; --amber-line:#5C4820;
+  --green:#52BC89; --green-soft:#12291F; --green-line:#255140;
+  --red:#EE8375; --red-soft:#2E1917; --red-line:#5E302B;
+  --grey:#98A3AB; --grey-soft:#1E262B;
+  --s1:#B9D6EA; --s2:#74B4DE; --s3:#4784AE; --s4:#2E5673; --s5:#25313A; --on-s1:#0D1215;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto;align-items:start}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:28px 18px 40px;border-right:1px solid var(--rule);font-size:12px}
+nav .brandmark{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+nav a{display:block;padding:5px 8px;color:var(--ink-2);text-decoration:none;border-radius:3px;line-height:1.35;border-left:2px solid transparent}
+nav a:hover{background:var(--surface-2);color:var(--ink);border-left-color:var(--primary)}
+nav a .rn{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);font-size:10px;margin-right:6px}
+nav .navgroup{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:0 8px 4px}
+main{padding:0 clamp(20px,4vw,56px) 100px;min-width:0}
+.inner{max-width:var(--maxw);margin:0 auto}
+/* ---------- masthead ---------- */
+.masthead{padding:52px 0 28px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);margin-bottom:16px}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(34px,5.2vw,54px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.standfirst{font-family:"IBM Plex Serif",Georgia,serif;font-size:clamp(16px,2vw,19px);line-height:1.5;color:var(--ink-2);max-width:64ch;margin:0}
+.mastmeta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.mastmeta b{color:var(--ink-2);font-weight:500}
+/* ---------- sections ---------- */
+section{padding:52px 0;border-bottom:1px solid var(--rule-soft)}
+.sechead{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--primary);letter-spacing:.1em;padding-top:4px;flex:none}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(23px,3vw,31px);line-height:1.18;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h3{font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:16.5px;line-height:1.32;margin:34px 0 10px;letter-spacing:-.005em;text-wrap:balance}
+h4{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin:26px 0 8px}
+p{margin:0 0 13px;max-width:68ch;font-size:14.5px}
+ul,ol{margin:0 0 13px;padding-left:19px;max-width:68ch;font-size:14.5px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+em{font-style:italic}
+a.ref{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-line)}
+/* ---------- headline / evidence / implication ---------- */
+.hei{margin:26px 0;border-left:2px solid var(--primary);padding-left:18px}
+.hei .hl{font-family:"IBM Plex Serif",Georgia,serif;font-size:18px;font-weight:600;line-height:1.32;margin-bottom:10px;text-wrap:balance}
+.impl{margin-top:12px;padding:11px 14px;background:var(--surface-2);border:1px solid var(--rule-soft);border-radius:3px}
+.impl .lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:4px}
+.impl p{margin:0;font-size:13.5px;max-width:none}
+/* ---------- fact codes ---------- */
+.c{font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;padding:1px 3.5px;border-radius:2px;vertical-align:.12em;letter-spacing:.03em;white-space:nowrap;border:1px solid}
+.cF{color:var(--primary);background:var(--primary-soft);border-color:var(--primary-line)}
+.cE{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+.cI{color:var(--grey);background:var(--grey-soft);border-color:var(--rule)}
+.cM{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--rule);border-radius:4px;padding:16px 18px;margin:22px 0;background:var(--surface)}
+.box .bl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.risk{border-color:var(--red-line);background:var(--red-soft)} .box.risk .bl{color:var(--red)}
+.box.pos{border-color:var(--green-line);background:var(--green-soft)} .box.pos .bl{color:var(--green)}
+.box.unc{border-color:var(--amber-line);background:var(--amber-soft)} .box.unc .bl{color:var(--amber)}
+.box.fact{border-color:var(--primary-line);background:var(--primary-soft)} .box.fact .bl{color:var(--primary)}
+.glyph{font-family:"IBM Plex Mono",monospace;font-weight:600}
+/* ---------- exhibits ---------- */
+figure{margin:30px 0;border:1px solid var(--rule);border-radius:4px;background:var(--surface);overflow:hidden}
+figcaption{padding:13px 18px;border-bottom:1px solid var(--rule-soft);background:var(--surface-2)}
+figcaption .en{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:3px}
+figcaption .et{font-family:"IBM Plex Serif",Georgia,serif;font-size:15px;font-weight:600;line-height:1.3;text-wrap:balance}
+.figbody{padding:20px 18px;overflow-x:auto}
+.src{padding:9px 18px 12px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:var(--ink-3);line-height:1.5;border-top:1px solid var(--rule-soft)}
+/* ---------- tables ---------- */
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:500;padding:0 10px 7px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:none;font-weight:600}
+tr.hi td{background:var(--primary-soft)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+/* ---------- stat row ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:26px 0}
+.stat{background:var(--surface);padding:15px 16px}
+.stat .sv{font-family:"IBM Plex Serif",Georgia,serif;font-size:26px;font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .sl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-top:6px;line-height:1.4}
+/* ---------- misc ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-2);margin:14px 0 0;align-items:center}
+.legend .sw{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.q{font-family:"IBM Plex Serif",Georgia,serif;font-size:17px;font-style:italic;line-height:1.45;color:var(--ink);border-left:2px solid var(--amber);padding-left:16px;margin:22px 0;max-width:60ch}
+.qa{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--rule-soft)}
+.qa .qq{font-weight:600;font-size:14.5px;margin-bottom:5px;display:flex;gap:9px}
+.qa .qq .qn{font-family:"IBM Plex Mono",monospace;color:var(--primary);font-size:11px;flex:none;padding-top:2px}
+.qa .qanswer{font-size:14px;color:var(--ink-2);padding-left:23px;max-width:66ch}
+svg{display:block;max-width:100%;height:auto}
+.st{font-family:"IBM Plex Mono",monospace;font-size:9.5px;fill:var(--ink-3)}
+.stb{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--ink);font-weight:500}
+.stl{font-family:"IBM Plex Sans",sans-serif;font-size:11px;fill:var(--ink-2)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:2px}nav .brandmark,nav .navgroup{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<nav>
+  <div class="brandmark">Contents</div>
+  <div class="navgroup">Conclusions</div>
+  <a href="#s1"><span class="rn">I</span>Executive takeaways</a>
+  <a href="#s2"><span class="rn">II</span>Industry at a glance</a>
+  <div class="navgroup">Evidence</div>
+  <a href="#s3"><span class="rn">III</span>Market and demand</a>
+  <a href="#s4"><span class="rn">IV</span>Competitive landscape</a>
+  <a href="#s5"><span class="rn">V</span>Technology and compatibility</a>
+  <a href="#s6"><span class="rn">VI</span>Manufacturing and supply chain</a>
+  <a href="#s7"><span class="rn">VII</span>Pricing and economics</a>
+  <a href="#s8"><span class="rn">VIII</span>IP, licensing and regulation</a>
+  <div class="navgroup">Strategy</div>
+  <a href="#s9"><span class="rn">IX</span>JV and localisation precedents</a>
+  <a href="#s10"><span class="rn">X</span>New facility economics</a>
+  <a href="#s11"><span class="rn">XI</span>Strategic options</a>
+  <a href="#s12"><span class="rn">XII</span>Partner assessment</a>
+  <a href="#s13"><span class="rn">XIII</span>Risks and open questions</a>
+  <div class="navgroup">Appendix</div>
+  <a href="#sq">24 synthesis questions</a>
+  <a href="#sm">Method and evidence grade</a>
+</nav>
+
+<main><div class="inner">
+
+<header class="masthead">
+  <div class="kicker">Industry &amp; Strategic Entry Assessment · Private and Confidential</div>
+  <h1>The Cask Oligopoly</h1>
+  <p class="standfirst">The global spent nuclear fuel cask market is small, concentrated and structurally profitable — but the profit sits with the certificate holder, not the manufacturer. This assessment sizes the market bottom-up, traces where margin actually accrues, and tests whether localised manufacturing can be made to pay.</p>
+  <div class="mastmeta">
+    <span><b>Scope</b> Global · storage, transport &amp; dual-purpose systems</span>
+    <span><b>Base year</b> 2025 · forecast to 2056</span>
+    <span><b>Currency</b> Constant 2025 US$</span>
+    <span><b>Method</b> 11 workstreams · partial challenge layer</span>
+  </div>
+</header>
+
+<section id="s1">
+  <div class="sechead"><span class="secnum">I</span><div><h2>Executive takeaways</h2></div></div>
+  <p style="color:var(--ink-2)">Twelve conclusions. A reader who stops here has the strategic answer.</p>
+
+  <div class="box unc">
+    <div class="bl"><span class="glyph">◆</span> Read this first — evidence grade</div>
+    <p>The organisation's network policy blocked direct document retrieval throughout this engagement. <strong>No primary document was read in full by any analyst.</strong> Regulatory filings, court records and government datasets reached us as search-engine summaries of those documents. The honest description of this study's top source grade is <em>Tier 1 content received through a Tier 3 channel</em>. Four of the five commissioned challenge agents were also terminated by platform limits before reporting; their leads were chased manually instead. Findings are graded accordingly in <a class="ref" href="#sm">Method</a>, and the diligence list in <a class="ref" href="#s13">Section XIII</a> names the specific documents that would close each gap.</p>
+  </div>
+
+  <div class="hei">
+    <div class="hl">1. The market is small, slow-growing and far below what industry trackers claim — roughly $1.15bn a year, not $2.4bn</div>
+    <p>Bottom-up: ~400 cask-type units are delivered worldwide each year <span class="c cE">E</span> at a delivered price near $2.1m for a canister system <span class="c cE">E</span>. Commercial trackers publish $2.3–2.4bn <span class="c cM">M</span>. That implies $6.0m per system — roughly 2.9× the highest credible delivered price, and above even the $4m all-in figure litigated in US federal claims. The aggregate figures are not achievable at observed volumes and observed prices.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Size any business case off units × price, never off a published market number. The addressable pool is materially smaller than a sponsor reading trade research would assume — and that changes the entry answer.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">2. Economic value accrues to the entity holding the regulatory certificate, not the entity bending the steel</div>
+    <p>Roughly <strong>70% of chain EBIT</strong> lands with the licence-owning integrated OEM <span class="c cE">E</span>. The industry runs its own natural experiment: GNS owns the CASTOR licence and trademark while Siempelkamp casts and machines the bodies. GNS captures ~55% of chain profit on 31% of the price, with almost no heavy capital. Siempelkamp performs the single hardest physical operation in the sector and sits in the 17.8%-of-profit zone <span class="c cE">E</span>.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Owning the hardest factory on earth is worth less than owning the certificate and the customer. Pay for certificates and installed base; do not pay for tonnes of machining capacity.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">3. The market leader's own filing confirms the thesis: shedding services lifted gross margin to ~44%</div>
+    <p>Holtec's registration statement shows gross operating margin rising from <strong>27.5%</strong> in H1 2025 to <strong>43.9%</strong> in H1 2026 <span class="c cF">F</span>, as a restructuring moved decommissioning sites and their trust liabilities outside the listed company. What remains — spent fuel storage products plus Palisades — is the high-margin core.</p>
+    <div class="impl"><span class="lab">Implication</span><p>This is audited corroboration from the market leader that the products-and-licence business is structurally high margin, while labour-heavy services around it are not. Our bottom-up 32% canister gross margin is conservative, not optimistic.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">4. Concentration is extreme where it is contestable: three firms load 100% of US systems, and one loads three-quarters</div>
+    <p>In 2025, 149 of 202 US systems were Holtec's, with the two other suppliers loading 53 between them <span class="c cF">F</span> — a 73.8% share, corroborated by two further framings (70 of 94 operating reactors; the company's own ~75% claim). Orano ~19% <span class="c cE">E</span>, NAC ~7% <span class="c cE">E</span>. No fourth supplier loaded a single system.</p>
+    <div class="impl"><span class="lab">Implication</span><p>An entrant is not competing for share in a fragmented market. It is attempting to displace an incumbent that has already won three-quarters of the only large open market.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">5. The binding constraints are regulatory and organisational, not industrial — four of the five critical inputs are not physical</div>
+    <p>Of fifteen critical inputs, five rate as critical: the certificate itself, the licence-tied field loading crew, a proprietary neutron-absorber material, the sovereign approval queue — and only one piece of industrial plant (the Siempelkamp foundry, and only for one product family in one country) <span class="c cE">E</span>.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Capital cannot buy the way in. A sponsor with unlimited capex and no certificate is further from market than a certificate holder with no factory.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">6. Against the brief's own premise, heavy forging is <em>not</em> the bottleneck</div>
+    <p>The widely cited "three presses in the world" constraint describes reactor pressure vessel and steam generator forgings of 300–650t. Cask forgings — lids, flanges, trunnions, bodies of 20–160t — are an order of magnitude smaller, and every major press clears the requirement <span class="c cE">E</span>. Forging ranks about sixth among genuine bottlenecks.</p>
+    <div class="impl"><span class="lab">Implication</span><p>The forging constraint is one of qualification and geopolitics, not tonnage. Do not build a strategy — or a capex case — around securing forging capacity.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">7. Customer lock-in is real but architectural, not absolute — and weaker than the incumbents imply</div>
+    <p>An ISFSI built for horizontal modules cannot accept vertical canisters without new pads, transfer equipment and site licensing. But vertical-to-vertical substitution is demonstrably possible: at Diablo Canyon, PG&amp;E has proposed adding <strong>Orano</strong> units inside the <strong>existing Holtec</strong> ISFSI, and could run a combination of both systems <span class="c cF">F</span>.</p>
+    <div class="impl"><span class="lab">Implication</span><p>This is the single most important correction our review produced. A site populated by a competitor's vertical system is not automatically closed. The moat is the certificate and the architecture — not the concrete already poured.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">8. The greenfield entry case does not close on economics — minimum efficient scale exceeds the addressable market</div>
+    <p>Minimum efficient scale is <strong>45–50 units/year</strong>, and only in a brownfield, licensed-design, premium-price configuration <span class="c cE">E</span>. The genuinely open market — excluding the US, China, Russia and France, all effectively closed — supports <strong>22–35 units/year</strong> for a realistic new entrant <span class="c cE">E</span>. The viable window is a single point, with no margin for demand error.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Below the threshold, local manufacture is an industrial-policy decision, not an investment decision. It should be priced and funded as such: roughly $110–150m of NPV gap at 25 units/year.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">9. A domestic fleet must reach roughly 25–31 reactors before local manufacturing pays for itself</div>
+    <p>At a steady-state 1.6 casks per reactor-year, filling a 50-unit plant requires ~31 reactors; with a pool backlog or decommissioning programme to clear, ~22 <span class="c cE">E</span>. A brownfield host absorbing overhead, plus premium metal-cask pricing, pulls the floor down to ~15–17 reactors — the absolute limit, and only if the shop already exists and already holds its certifications.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Spain is the exception that proves the rule: ENSA is a pre-existing state-owned heavy shop absorbing cask work across a shared cost base, not a greenfield plant. Below ~15 reactors, import or take a fabrication subcontract inside someone else's chain.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">10. The workable localisation structure is not a certificate purchase — it is fabrication under the holder's quality umbrella</div>
+    <p>US certificates are issued to certificate holders for up to 40 years, and fabrication must be conducted under a Commission-approved quality assurance programme <span class="c cF">F</span>. The precedent frequently cited as a certificate transfer — CoCs 1021/1027 reading "Transnuclear, Inc., now TN Americas LLC" — is a rename inside one corporate family, not a third-party assignment.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Design the deal as "we manufacture inside your certified quality system", not "we buy your certificate". That is how GNS/Siempelkamp, NAC/Kanadevia and Doosan/NAC all actually operate.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">11. The recommended structure already exists and is winning: pair an asset-light licensor with a heavy-fabrication national champion</div>
+    <p>Doosan Enerbility signed a technology agreement with NAC International in 2015, co-developed the MAGNASTOR Metal Storage Overpack, had it <strong>licensed by the NRC in 2023</strong>, and in November 2023 won KHNP's national dry storage design programme <strong>through international competitive bidding</strong>, with certification due 2027 <span class="c cF">F</span>.</p>
+    <div class="impl"><span class="lab">Implication</span><p>The two best-scoring partners (Orano, Holtec) are the two least likely to license, because a licensee is a future competitor. The deliverable structure is two-party: an IP owner that wants to be asset-light, plus a fabrication host with capacity and certifications but no IP. Budget ~8 years from agreement to national award.</p></div>
+  </div>
+
+  <div class="hei">
+    <div class="hl">12. The installed base carries two contingent liabilities that a buyer is implicitly short</div>
+    <p>Chloride-induced stress corrosion cracking attacks a ~12.7mm austenitic stainless boundary deliberately ventilated with ambient — including marine — air, at welds that are simultaneously the containment boundary and the peak-residual-stress location. Repackaging the US canister fleet is put at "on the order of $20 billion" <span class="c cF">F</span>. Separately, storage licences tracked rising discharge burnup while transport licences did not, leaving a large slice of the fleet legally stored with no established route to being moved <span class="c cE">E</span>.</p>
+    <div class="impl"><span class="lab">Implication</span><p>Both are risks to the incumbents' installed base and, simultaneously, the largest future services market in the sector. Whoever holds the certificates when repackaging begins collects it.</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sechead"><span class="secnum">II</span><div><h2>Industry at a glance</h2></div></div>
+  <p>A demand-inelastic, three-supplier annuity business with a declining unit volume in its largest market and a long, policy-dependent tail.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="sv">~$1.15bn</div><div class="sl">Global market, 2025 <span class="c cE">E</span></div></div>
+    <div class="stat"><div class="sv">~400</div><div class="sl">Cask-type units delivered / yr <span class="c cE">E</span></div></div>
+    <div class="stat"><div class="sv">202</div><div class="sl">US systems loaded, 2025 <span class="c cF">F</span></div></div>
+    <div class="stat"><div class="sv">73.8%</div><div class="sl">Holtec share of US flow <span class="c cF">F</span></div></div>
+    <div class="stat"><div class="sv">~7,000</div><div class="sl">Global installed base <span class="c cE">E</span></div></div>
+    <div class="stat"><div class="sv">~70%</div><div class="sl">Chain EBIT to licence owner <span class="c cE">E</span></div></div>
+  </div>
+
+  <div class="legend">
+    <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:10px">CODING</strong></span>
+    <span><span class="c cF">F</span> Fact — confirmed source</span>
+    <span><span class="c cE">E</span> Estimate — method shown</span>
+    <span><span class="c cI">I</span> Inference — from multiple observations</span>
+    <span><span class="c cM">M</span> Manufacturer claim — not independently verified</span>
+  </div>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 1</span><span class="et">The market grew for fifteen years, then stopped — it has been flat in real terms since 2020, and grows at only ~1.4%/yr thereafter</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 330" role="img" aria-label="Global spent fuel cask market 2005 to 2056, rising from about 0.46 billion dollars to 1.15 billion by 2020, flat to 2025, then slowly rising to about 1.83 billion by 2056">
+        <g class="st">
+          <line x1="54" y1="286" x2="870" y2="286" stroke="var(--rule)"/>
+          <line x1="54" y1="219.5" x2="870" y2="219.5" stroke="var(--rule-soft)"/>
+          <line x1="54" y1="153" x2="870" y2="153" stroke="var(--rule-soft)"/>
+          <line x1="54" y1="86.5" x2="870" y2="86.5" stroke="var(--rule-soft)"/>
+          <line x1="54" y1="20" x2="870" y2="20" stroke="var(--rule-soft)"/>
+          <text x="46" y="290" text-anchor="end">0</text>
+          <text x="46" y="223" text-anchor="end">0.5</text>
+          <text x="46" y="157" text-anchor="end">1.0</text>
+          <text x="46" y="90" text-anchor="end">1.5</text>
+          <text x="46" y="24" text-anchor="end">2.0</text>
+          <text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle">US$bn, 2025 real</text>
+        </g>
+        <path d="M54,224.8 L102,211.5 L150,198.2 L198,184.9 L246,155.7 L294,133.05 L326,131.7 L374,133.05 L374,286 L54,286 Z" fill="var(--primary)" opacity="0.16"/>
+        <path d="M374,133.05 L454,126.4 L534,115.8 L614,94.5 L694,77.2 L774,58.6 L870,42.6 L870,286 L374,286 Z" fill="var(--primary)" opacity="0.07"/>
+        <path d="M54,224.8 L102,211.5 L150,198.2 L198,184.9 L246,155.7 L294,133.05 L326,131.7 L374,133.05" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+        <path d="M374,133.05 L454,126.4 L534,115.8 L614,94.5 L694,77.2 L774,58.6 L870,42.6" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="374" y1="20" x2="374" y2="286" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="294" cy="133.05" r="4" fill="var(--primary)"/>
+        <circle cx="374" cy="133.05" r="4" fill="var(--primary)"/>
+        <circle cx="870" cy="42.6" r="4" fill="var(--primary)"/>
+        <g class="stb">
+          <text x="374" y="14" text-anchor="middle" fill="var(--ink-3)">actual · forecast</text>
+          <text x="386" y="126">$1.15bn</text>
+          <text x="866" y="36" text-anchor="end">$1.83bn</text>
+        </g>
+        <g class="st">
+          <text x="54" y="302" text-anchor="middle">2005</text>
+          <text x="198" y="302" text-anchor="middle">2014</text>
+          <text x="326" y="302" text-anchor="middle">2022</text>
+          <text x="454" y="302" text-anchor="middle">2030</text>
+          <text x="614" y="302" text-anchor="middle">2040</text>
+          <text x="774" y="302" text-anchor="middle">2050</text>
+          <text x="870" y="302" text-anchor="end">2056</text>
+        </g>
+        <g><rect x="240" y="238" width="128" height="17" fill="var(--surface)" opacity="0.85"/><text x="246" y="250" class="stl" fill="var(--ink-2)">plateau since 2020</text></g>
+        <line x1="294" y1="140" x2="294" y2="236" stroke="var(--ink-3)" stroke-width="1"/>
+      </svg>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:12px 0 0;max-width:none">Real CAGR 2005–25 ≈ 4.6%; 2026–56 ≈ 1.4%. Range at 2056: $1.1–3.2bn. The industry sits between two waves — the US decommissioning surge crested in 2020–21; Asian volume has not yet arrived at scale.</p>
+    </div>
+    <div class="src">Bottom-up model: units × delivered ASP, reconciled to the Holtec S-1's 2025 US loading count. <span class="c cE">E</span> throughout; ASP carries ±30%. Aggregator estimates of $2.3–2.4bn <span class="c cM">M</span> are rejected — see Section VII.</div>
+  </figure>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 2</span><span class="et">US volumes are falling back toward a structural floor, because ~40% of recent demand was one-off legacy pool clearance, not new fuel</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 300" role="img" aria-label="US annual dry storage system loadings, rising from 130 in 2012 to a peak of 280 in 2020, declining to 202 in 2025, against a discharge-driven floor of about 158">
+        <g class="st">
+          <line x1="60" y1="250" x2="900" y2="250" stroke="var(--rule)"/>
+          <line x1="60" y1="190" x2="900" y2="190" stroke="var(--rule-soft)"/>
+          <line x1="60" y1="130" x2="900" y2="130" stroke="var(--rule-soft)"/>
+          <line x1="60" y1="70" x2="900" y2="70" stroke="var(--rule-soft)"/>
+          <text x="52" y="254" text-anchor="end">0</text><text x="52" y="194" text-anchor="end">100</text>
+          <text x="52" y="134" text-anchor="end">200</text><text x="52" y="74" text-anchor="end">300</text>
+          <text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle">systems loaded</text>
+        </g>
+        <g>
+          <rect x="86" y="172" width="72" height="78" rx="3" fill="var(--s4)"/>
+          <rect x="222" y="163" width="72" height="87" rx="3" fill="var(--s4)"/>
+          <rect x="358" y="142" width="72" height="108" rx="3" fill="var(--s3)"/>
+          <rect x="494" y="100" width="72" height="150" rx="3" fill="var(--s2)"/>
+          <rect x="630" y="82" width="72" height="168" rx="3" fill="var(--s1)"/>
+          <rect x="766" y="129" width="72" height="121" rx="3" fill="var(--s2)"/>
+        </g>
+        <line x1="60" y1="155.2" x2="900" y2="155.2" stroke="var(--red)" stroke-width="1.75" stroke-dasharray="6 4"/>
+        <rect x="700" y="139" width="200" height="15" fill="var(--surface)" opacity="0.9"/>
+        <text x="898" y="151" class="stb" text-anchor="end" fill="var(--red)">discharge-driven floor ≈158</text>
+        <g class="stb" text-anchor="middle">
+          <text x="122" y="166">130</text><text x="258" y="157">145</text><text x="394" y="136">180</text>
+          <text x="530" y="94">280</text><text x="666" y="76">272</text><text x="802" y="123">202</text>
+        </g>
+        <g class="st" text-anchor="middle">
+          <text x="122" y="268">2012</text><text x="258" y="268">2014</text><text x="394" y="268">2016</text>
+          <text x="530" y="268">2020</text><text x="666" y="268">2022</text><text x="802" y="268">2025</text>
+        </g>
+        <text x="666" y="288" class="stl" text-anchor="middle" fill="var(--ink-3)">peak: Indian Point, Palisades, Duane Arnold campaigns</text>
+      </svg>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:12px 0 0;max-width:none">Discharge-driven requirement = 3,720 PWR assy ÷ 34 + 3,520 BWR assy ÷ 72 ≈ 158 systems/yr. Everything above that line is the finite liquidation of shut-down sites' pool inventory — a 5–15× step-up per site, compressed into 2–4 years, and non-recurring.</p>
+    </div>
+    <div class="src">2025 count <span class="c cF">F</span> from Holtec S-1 (149 Holtec + 53 competitors). Earlier years <span class="c cE">E</span>, anchored on documented cumulative counts of 2,285 (Dec-2016) and 3,862 (Dec-2022).</div>
+  </figure>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 3</span><span class="et">Three suppliers loaded every US system in 2025 — and one of them loaded three-quarters</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 190" role="img" aria-label="US 2025 loadings by vendor: Holtec 149 systems or 73.8 percent, Orano 39 or 19.3 percent, NAC 14 or 6.9 percent">
+        <g>
+          <rect x="60" y="30" width="620" height="34" rx="3" fill="var(--s1)"/>
+          <rect x="684" y="30" width="162" height="34" rx="3" fill="var(--s3)"/>
+          <rect x="850" y="30" width="58" height="34" rx="3" fill="var(--s4)"/>
+        </g>
+        <g class="stb"><text x="76" y="52" style="font-size:13px" fill="var(--on-s1)">Holtec · 149 systems · 73.8%</text></g>
+        <g class="stb"><text x="700" y="52" fill="var(--ink)">Orano · 39</text><text x="856" y="52" fill="var(--ink)">NAC · 14</text></g>
+        <g class="st"><text x="700" y="80" fill="var(--ink-3)">19.3%</text><text x="856" y="80" fill="var(--ink-3)">6.9%</text></g>
+        <line x1="60" y1="104" x2="908" y2="104" stroke="var(--rule)"/>
+        <text x="60" y="128" class="stl" fill="var(--ink-2)">Corroborated three ways: 149/202 systems loaded <tspan class="st">[F]</tspan> · 70 of 94 operating US reactors <tspan class="st">[F]</tspan> · company statement of ~75% share <tspan class="st">[M]</tspan></text>
+        <text x="60" y="150" class="stl" fill="var(--ink-2)">Fourth supplier share: zero. EnergySolutions' VSC-24 line is discontinued; Westinghouse sells services, not certified casks.</text>
+        <text x="60" y="172" class="stl" fill="var(--amber)">Cumulative installed base splits differently — Orano led through the 1990s–2000s. The Holtec/Orano cumulative split remains unverified.</text>
+      </svg>
+    </div>
+    <div class="src">Holtec Form S-1 <span class="c cF">F</span>. Orano/NAC split <span class="c cE">E</span> by residual method using NAC's disclosed 236 MAGNASTOR systems over ~16 years.</div>
+  </figure>
+</section>
+
+<section id="s3">
+  <div class="sechead"><span class="secnum">III</span><div><h2>Demand is structurally guaranteed but volumetrically limited</h2></div></div>
+  <p>The fuel exists, it cannot be left in pools indefinitely, and no government has an alternative ready. That makes demand almost perfectly price-inelastic. It does not make it large.</p>
+
+  <h3>The bottom-up model</h3>
+  <p>Global arisings run ~10,500 tHM/yr, of which only ~1,300–2,100 tHM is actually reprocessed, leaving <strong>~8,400–9,200 tHM/yr net to storage</strong> <span class="c cE">E</span>. Roughly half of newly stored fuel now goes dry. The US anchors the model because it is both the largest market and the best evidenced.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 4</span><span class="et">The US model reconciles on three independent routes — which is why the global estimate is anchored on it</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Step</th><th class="n">Value</th><th>Derivation and cross-check</th></tr></thead>
+        <tbody>
+          <tr><td>Operating US reactors</td><td class="n">94</td><td>95 with the Palisades restart <span class="c cF">F</span></td></tr>
+          <tr><td>Assemblies discharged / yr</td><td class="n">7,240</td><td>62 PWR × 60 + 32 BWR × 110 <span class="c cE">E</span></td></tr>
+          <tr><td>Heavy metal discharged / yr</td><td class="n">2,308 tHM</td><td>Reproduces NWTRB's ">2,200 tHM/yr" to within 5% <span class="c cF">F</span></td></tr>
+          <tr><td>Assemblies per system (realised)</td><td class="n">~40</td><td>Three routes agree: 40.4 from dry inventory ÷ systems; 41.7 from an independent 2017 count; 31.5 at Indian Point (all-PWR) <span class="c cE">E</span></td></tr>
+          <tr><td>Discharge-driven requirement</td><td class="n">158 / yr</td><td>PWR 3,720÷34 + BWR 3,520÷72 <span class="c cE">E</span></td></tr>
+          <tr class="hi"><td><strong>Observed 2025 loadings</strong></td><td class="n"><strong>202</strong></td><td>Holtec S-1: 149 + 53 <span class="c cF">F</span></td></tr>
+          <tr><td>Implied legacy-drawdown component</td><td class="n">44 / yr</td><td>202 − 158; decays as the shutdown backlog clears <span class="c cE">E</span></td></tr>
+          <tr class="tot"><td>US installed base, end-2025</td><td class="n">~4,460–4,600</td><td>Regulator-side and vendor-side counts agree within 3% <span class="c cE">E</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src">Reconciliation note: our workstream model originally carried 240 US loadings for 2025. The S-1's 202 is a Tier 1 filing and supersedes it, reducing the global market estimate from ~$1.22bn to ~$1.15bn.</div>
+  </figure>
+
+  <div class="box fact">
+    <div class="bl"><span class="glyph">■</span> The forecast validates against an independent source</div>
+    <p>Our model projects ~11,065 US casks by 2056. Sandia independently states more than 11,000 dry-storage casks at 74 decommissioned sites by 2060 <span class="c cF">F</span> — a match within four years, from a different method and a different author. A conflicting figure of ~10,000 casks by 2080 exists and is most likely a narrower scope (dual-purpose canisters only, excluding bare-fuel metal casks) <span class="c cI">I</span>.</p>
+  </div>
+
+  <h3>Where demand sits, and where it is going</h3>
+  <table>
+    <thead><tr><th>Region</th><th class="n">Units / yr</th><th class="n">Share</th><th>Character and trajectory</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td><strong>United States</strong></td><td class="n">202</td><td class="n">51%</td><td>Declining toward the ~158 floor as decommissioning clears <span class="c cF">F</span></td></tr>
+      <tr><td>Western Europe</td><td class="n">95</td><td class="n">20%</td><td>Collapses 2029–31 — Germany completes its programme; the last CASTOR order was placed in Nov 2023 <span class="c cF">F</span></td></tr>
+      <tr><td>Canada</td><td class="n">85</td><td class="n">5%</td><td>Concrete DSC modules; different product class, low price</td></tr>
+      <tr><td>Central &amp; Eastern Europe</td><td class="n">40</td><td class="n">8%</td><td>Czechia, Ukraine, Lithuania, Bulgaria, Slovenia</td></tr>
+      <tr><td>East Asia</td><td class="n">30</td><td class="n">7%</td><td>Japan restarting; China indigenous; <strong>Korea is the largest single step-change ahead</strong></td></tr>
+      <tr><td>Rest of world</td><td class="n">20</td><td class="n">4%</td><td>Brazil, Mexico, South Africa, India, Taiwan spike</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box pos">
+    <div class="bl"><span class="glyph">▲</span> Upside is discrete, not incremental</div>
+    <p>Three step-changes would each move the market materially: a Korean decision to build out PWR dry storage at scale (+$150–250m/yr — Korea has ~26 PWRs and <strong>zero</strong> PWR fuel in dry storage today); a French retreat from reprocessing (+$250–400m/yr); or a US consolidated interim store actually opening, which would trigger a transport-cask and railcar fleet build of 30–60 packages without reducing storage demand at all <span class="c cE">E</span>.</p>
+  </div>
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> Downside is grinding, not dramatic</div>
+    <p>Slower US drawdown, Chinese import substitution, Korean and Japanese delay. Note also that where Rosatom operates build-own-operate with fuel take-back — Turkey, Egypt, Bangladesh — the host never accumulates a spent fuel liability and <strong>no cask market exists at all</strong> <span class="c cI">I</span>.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sechead"><span class="secnum">IV</span><div><h2>A licence-and-approval oligopoly, not a manufacturing oligopoly</h2></div></div>
+  <p>Five firms control the Western commercial market. Three state-captive blocs — China, Russia and an emerging Korean axis — are closed to outside entrants. The scarce asset in every case is a certificate and a services franchise, not steel-forming capacity.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 5</span><span class="et">The competitive set, and how each firm is actually structured</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Company</th><th>Country / owner</th><th>Key products</th><th>Position</th><th>Manufacturing model</th><th class="n">Est. cask rev.</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td><strong>Holtec</strong></td><td>US · founder-controlled; S-1 filed 2026</td><td>HI-STORM 100/FW/UMAX; HI-STAR; MPC-37/89</td><td>~74% US flow <span class="c cF">F</span>; 73 plants internationally</td><td><strong>Integrated</strong> — owns licences <em>and</em> four plants</td><td class="n">$230–290m <span class="c cE">E</span></td></tr>
+          <tr><td><strong>Orano NPS / TN</strong></td><td>France · ~90% French state</td><td>NUHOMS HSM/EOS/MATRIX; TN-32/40/68; TN Eagle</td><td>~19% US flow <span class="c cE">E</span>; only horizontal system</td><td>Hybrid — historically asset-light, <strong>re-integrating</strong></td><td class="n">$220–285m <span class="c cE">E</span></td></tr>
+          <tr><td><strong>GNS</strong></td><td>Germany · owned by its own utility customers</td><td>CASTOR V/19, V/52, geo; CONSTOR</td><td>Largest metal-cask base on earth; home market closing</td><td><strong>Asset-light</strong> — Siempelkamp casts the bodies</td><td class="n">~$140m <span class="c cE">E</span></td></tr>
+          <tr><td><strong>NAC International</strong></td><td>US · 100% Kanadevia (bought from USEC, $45m, 2013)</td><td>MAGNASTOR; NAC-UMS/MPC/STC; OPTIMUS</td><td>~7% US flow <span class="c cE">E</span>; 236 MAGNASTOR loaded <span class="c cM">M</span></td><td><strong>Asset-light</strong> — parent's Ariake works fabricates</td><td class="n">$120–180m <span class="c cE">E</span></td></tr>
+          <tr><td><strong>ENSA</strong></td><td>Spain · 100% state (SEPI)</td><td>ENUN 24P/32P/52B; contract fabrication</td><td>Regional; exports a design to China</td><td>Integrated fabricator that also owns designs</td><td class="n">$45–55m <span class="c cE">E</span></td></tr>
+          <tr><td>Doosan Enerbility</td><td>Korea · listed</td><td>MAGNASTOR MSO (with NAC)</td><td>Pre-commercial; won KHNP national programme</td><td>Integrated manufacturer <em>acquiring</em> licensed IP</td><td class="n">&lt;$30m <span class="c cE">E</span></td></tr>
+          <tr><td>Kanadevia (Hitachi Zosen)</td><td>Japan · listed</td><td>Fabricates NAC's and own designs</td><td>Ariake ~120 canisters/yr <span class="c cM">M</span></td><td>Integrated fabricator + licence owner via NAC</td><td class="n">n/d</td></tr>
+          <tr><td>Škoda JS</td><td>Czechia · ČEZ</td><td>CASTOR 440/84 under licence; own ŠKODA 440/84</td><td>VVER-440 specialist; 99 casks 1995–2017 <span class="c cF">F</span></td><td><strong>Graduated from licensee to IP owner</strong></td><td class="n">$25–40m <span class="c cE">E</span></td></tr>
+          <tr><td>Siempelkamp</td><td>Germany · private</td><td>Cast-iron CASTOR bodies for GNS</td><td>Global monopoly on &gt;100t nodular iron cask bodies</td><td><strong>Pure contract manufacturer — owns no IP</strong></td><td class="n">n/d</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src">Checked and found <em>not</em> to be material cask suppliers: Shanghai Electric, Dongfang, Harbin, Toshiba, IHI, Framatome, BWXT, Nuvia, Tenex, ANSTO, NECSA, Hyundai E&amp;C. EnergySolutions' VSC-24 (58 casks) is discontinued.</div>
+  </figure>
+
+  <h3>The revealed preference of the last decade is integration</h3>
+  <p>Every major player has moved toward owning both the licence and the factory. Orano bought a US plant in 2013 and opened Cherbourg in 2024. Kanadevia bought NAC's IP in 2013. Doosan is licensing NAC's IP onto its own forging base. Škoda JS replaced its licensed GNS design with its own in 2021. Holtec has integrated forward into <em>owning the customer</em>, acquiring shut-down plants outright.</p>
+
+  <div class="q">The asset-light model is being abandoned by the people who invented it — and the reason is capacity, not cost. A licensor whose sole fabricator is capacity-capped cannot credibly bid a fleet-wide framework contract.</div>
+
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> The two structurally weakest P&amp;Ls are the two most asset-light-adjacent positions</div>
+    <p>GNS is utility-owned, run near cost recovery, and losing its domestic market to the German phase-out. ENSA lost the design position on its own national tender to Holtec, kept only the metal-bending, and reported group losses of <strong>−€7.4m (2024)</strong> and <strong>−€30.8m (2023)</strong> on €90.2m of sales <span class="c cF">F</span>. Meanwhile the one fully integrated licence owner earns ~44% gross margin on a $10.8bn backlog.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sechead"><span class="secnum">V</span><div><h2>Two architectures, one of which is a consumable and one a capital good</h2></div></div>
+  <p>These are not variants of a product. They are different businesses with different customers, different regulators and different economics — and confusing them is the most common error in this sector.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 6</span><span class="et">The architectural split determines the business model, and regulation — not preference — enforces it</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th></th><th>Welded canister system (US model)</th><th>Bolted metal dual-purpose cask (European / Japanese model)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What is sold</strong></td><td>Thin welded stainless canister + separate concrete or steel overpack; both permanently emplaced</td><td>One monolithic ductile-cast-iron or forged body with bolted double lids</td></tr>
+          <tr><td><strong>Economic character</strong></td><td><strong>Consumable</strong> — one per emplacement. The canister is the razor blade</td><td><strong>Capital equipment</strong> — reusable in principle, emplaced in practice</td></tr>
+          <tr><td><strong>Capacity</strong></td><td>32–37 PWR / 61–89 BWR</td><td>19–37 PWR / 52–76 BWR</td></tr>
+          <tr><td><strong>Delivered price</strong></td><td>~$2.10m <span class="c cE">E</span></td><td>~$2.40m, range $1.8–3.2m <span class="c cE">E</span></td></tr>
+          <tr><td><strong>Cost per PWR assembly</strong></td><td><strong>~$57k</strong> (MPC-37)</td><td><strong>~$126k</strong> (CASTOR V/19)</td></tr>
+          <tr><td><strong>Sealing</strong></td><td>Welded shut. Not reopenable outside a hot cell</td><td>Metal O-rings, monitored inter-lid volume held at 6 bar helium</td></tr>
+          <tr><td><strong>Why it persists</strong></td><td>~2.2× cheaper per assembly stored. Has won every open tender since 2015</td><td>German regulation requires a permanently monitored double barrier — a welded canister <em>cannot</em> satisfy it</td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:14px 0 0;max-width:none">Consequence: Germany is structurally closed to the US architecture. The reverse move is now live — GNS has filed the CASTOR geo69 with the NRC, a natural experiment in how hard the US regulatory barrier is for a proven foreign product.</p>
+    </div>
+  </figure>
+
+  <h3>The moat is analysis, not metal</h3>
+  <p>The highest intellectual-property and regulatory content sits in the fuel basket, the neutron absorber and the criticality-and-thermal package — not in the hardware. The demonstration: Orano lifted the EOS-37PTH to <strong>54 kW per canister through a heat-load zoning change</strong>, a capacity uprate achieved on unchanged steel <span class="c cF">F</span>. Conversely the concrete overpack, at an estimated 22–32% of system cost, carries almost no IP and is the natural entry point for a low-cost competitor <span class="c cE">E</span>.</p>
+
+  <h3>Thermal headroom is the current battleground</h3>
+  <p>Against a hard pool-capacity date, thermal capacity often outranks price: more heat per canister means fewer canisters and a shorter campaign. On a like-for-like 37-PWR basis, Orano holds roughly 20% more headroom than Holtec and ~52% more than NAC <span class="c cF">F</span>. <em>Caveat:</em> our technical review of whether these are strictly like-for-like comparisons — design-basis maximum versus licensed limit versus as-loaded — did not complete, so treat the precise ranking as indicative.</p>
+
+  <h3>Reactor specificity is a weaker barrier than assumed; architecture is a stronger one</h3>
+  <p>Inside the square-lattice LWR world fuel geometry is highly standardised — a single certificate spans ten canister configurations, and a new basket variant costs $6–20m over 18–36 months <span class="c cE">E</span>. That is not a serious barrier. The real lock-in is threefold: no industry-standard canister interface exists; site infrastructure is configured to one vendor, with crane capacity the documented binding constraint; and only a transport overpack built for that canister's diameter can ever move it.</p>
+
+  <div class="box pos">
+    <div class="bl"><span class="glyph">▲</span> Correction from review: lock-in is architectural, not absolute</div>
+    <p>At Diablo Canyon, PG&amp;E's ISFSI was built for 140 Holtec canisters and holds 58. PG&amp;E has proposed adding <strong>Orano</strong> units within that <strong>existing</strong> installation, and could operate a combination of both systems <span class="c cF">F</span>. Vertical-to-vertical substitution is therefore feasible; vertical-to-horizontal is not. An entrant with a vertical canister system is not automatically excluded from a competitor's site.</p>
+  </div>
+
+  <h3>Where entry is genuinely open</h3>
+  <p>Across non-LWR fuel families the barrier is close to absolute and the market has already partitioned: VVER-440 needs a dedicated hexagonal basket, supplied by GNS and Škoda, not the US majors; CANDU is a different product category entirely; RBMK required two bespoke project businesses. But irradiated TRISO and HALEU fuels have <strong>no certified system at all</strong> and pose a genuinely new criticality problem, since established burnup-credit guidance is scoped to conventional PWR fuel. Entry costs $40–200m over 4–8 years <span class="c cE">E</span> — and it is the one place where no incumbent holds a transferable certified product.</p>
+</section>
+
+<section id="s6">
+  <div class="sechead"><span class="secnum">VI</span><div><h2>Owning the hardest factory on earth is worth less than owning the licence</h2></div></div>
+  <p>This section contains the study's central exhibit. The industry has already run the experiment for us.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 7</span><span class="et">Two stages take 55% of the profit on 31% of the price — and neither of them involves making anything</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 400" role="img" aria-label="Value chain comparison of share of price versus share of profit by stage. Design licensing and integration takes 14 percent of price but 26.9 percent of profit; field loading and lifecycle services takes 17 percent of price but 28 percent of profit; materials, merchant conversion, concrete and haulage take 36 percent of price but only 17.8 percent of profit.">
+        <g class="st">
+          <text x="300" y="16" text-anchor="end" fill="var(--ink-2)" style="font-size:10.5px;letter-spacing:.1em">SHARE OF PRICE</text>
+          <text x="360" y="16" fill="var(--ink-2)" style="font-size:10.5px;letter-spacing:.1em">SHARE OF CHAIN PROFIT</text>
+        </g>
+        <g>
+          <text x="8" y="46" class="stl">Raw materials &amp; mill products</text>
+          <rect x="300" y="34" width="0" height="16" fill="none"/>
+          <rect x="244" y="34" width="56" height="16" rx="2" fill="var(--s4)"/><text x="238" y="46" class="st" text-anchor="end">14%</text>
+          <rect x="360" y="34" width="24.4" height="16" rx="2" fill="var(--s4)"/><text x="392" y="46" class="st">6.1%</text>
+
+          <text x="8" y="76" class="stl">Specialty neutron absorber</text>
+          <rect x="276" y="64" width="24" height="16" rx="2" fill="var(--s4)"/><text x="270" y="76" class="st" text-anchor="end">6%</text>
+          <rect x="360" y="64" width="26.4" height="16" rx="2" fill="var(--s3)"/><text x="394" y="76" class="st">6.6%</text>
+
+          <text x="8" y="106" class="stl">Merchant forging / casting / machining</text>
+          <rect x="260" y="94" width="40" height="16" rx="2" fill="var(--s4)"/><text x="254" y="106" class="st" text-anchor="end">10%</text>
+          <rect x="360" y="94" width="22" height="16" rx="2" fill="var(--s4)"/><text x="390" y="106" class="st">5.5%</text>
+
+          <text x="8" y="136" class="stl">Canister / cask fabrication</text>
+          <rect x="228" y="124" width="72" height="16" rx="2" fill="var(--s4)"/><text x="222" y="136" class="st" text-anchor="end">18%</text>
+          <rect x="360" y="124" width="47.6" height="16" rx="2" fill="var(--s3)"/><text x="415" y="136" class="st">11.9%</text>
+
+          <text x="8" y="166" class="stl">Basket fabrication &amp; assembly</text>
+          <rect x="264" y="154" width="36" height="16" rx="2" fill="var(--s4)"/><text x="258" y="166" class="st" text-anchor="end">9%</text>
+          <rect x="360" y="154" width="35.6" height="16" rx="2" fill="var(--s3)"/><text x="403" y="166" class="st">8.9%</text>
+
+          <text x="8" y="196" class="stl">Concrete overpack</text>
+          <rect x="268" y="184" width="32" height="16" rx="2" fill="var(--s4)"/><text x="262" y="196" class="st" text-anchor="end">8%</text>
+          <rect x="360" y="184" width="17.6" height="16" rx="2" fill="var(--s4)"/><text x="385" y="196" class="st">4.4%</text>
+
+          <rect x="4" y="214" width="952" height="62" fill="var(--primary-soft)" rx="3"/>
+          <text x="8" y="238" class="stl" style="font-weight:600" fill="var(--ink)">OEM design, licensing, integration, QA</text>
+          <rect x="244" y="226" width="56" height="16" rx="2" fill="var(--s1)"/><text x="238" y="238" class="st" text-anchor="end">14%</text>
+          <rect x="360" y="226" width="107.6" height="16" rx="2" fill="var(--s1)"/><text x="475" y="238" class="stb">26.9%</text>
+
+          <text x="8" y="268" class="stl" style="font-weight:600" fill="var(--ink)">Field loading &amp; lifecycle services</text>
+          <rect x="232" y="256" width="68" height="16" rx="2" fill="var(--s1)"/><text x="226" y="268" class="st" text-anchor="end">17%</text>
+          <rect x="360" y="256" width="112" height="16" rx="2" fill="var(--s1)"/><text x="479" y="268" class="stb">28.0%</text>
+
+          <text x="8" y="298" class="stl">Logistics &amp; heavy haul</text>
+          <rect x="284" y="286" width="16" height="16" rx="2" fill="var(--s4)"/><text x="278" y="298" class="st" text-anchor="end">4%</text>
+          <rect x="360" y="286" width="7.2" height="16" rx="2" fill="var(--s4)"/><text x="375" y="298" class="st">1.8%</text>
+        </g>
+        <line x1="4" y1="318" x2="956" y2="318" stroke="var(--rule)"/>
+        <text x="8" y="340" class="stl" fill="var(--ink)" style="font-weight:600">The two shaded stages — neither of which fabricates anything — take 54.9% of chain profit on 31% of the price.</text>
+        <text x="8" y="362" class="stl" fill="var(--ink-2)">Materials, merchant conversion, concrete and haulage together carry the most capital and the most cyclicality, and take 17.8% of profit on 36% of price.</text>
+        <text x="8" y="384" class="stl" fill="var(--ink-2)">Chain converts ~18.2% of end price to EBIT. Price shares sum to 100%; profit shares sum to 100%.</text>
+      </svg>
+    </div>
+    <div class="src">Stage margins <span class="c cE">E</span>, method stated in full in the underlying workstream so it can be attacked. Field-services margin is the least evidenced input and the largest single profit share — flagged as a priority diligence item.</div>
+  </figure>
+
+  <div class="box fact">
+    <div class="bl"><span class="glyph">■</span> The natural experiment: GNS versus Siempelkamp</div>
+    <p>GNS holds the CASTOR licence and trademark; Siempelkamp casts and machines the bodies "on behalf of GNS as the licence and trademark holder" — the foundry's own words <span class="c cF">F</span>. GNS owns only the design/licensing and field-services stages: <strong>31% of the price, 55% of the profit, essentially none of the heavy capital.</strong> Siempelkamp performs the single most difficult physical operation in the industry — monolithic 100t+ nodular-iron castings with guaranteed low-temperature fracture toughness, a global monopoly — and sits in the 17.8%-of-profit zone <span class="c cE">E</span>.</p>
+    <p style="margin-top:9px"><strong>Physical scarcity does not create economic rent when the regulatory asset sits elsewhere.</strong> This is the most counter-intuitive and most investable conclusion in the study.</p>
+  </div>
+
+  <h3>The real bottlenecks — four of the five critical ones are not physical</h3>
+  <figure>
+    <figcaption><span class="en">Exhibit 8</span><span class="et">Where the supply chain actually binds</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Input or capability</th><th>Qualified sources</th><th>Severity</th><th>Physical?</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>The certificate / package approval</td><td>1 per design — the holder</td><td style="color:var(--red);font-weight:600">Critical</td><td>No</td><td>None. Buy or partner with the holder</td></tr>
+          <tr class="hi"><td>Field loading crews &amp; closure welding</td><td>The OEM's own, licence-tied</td><td style="color:var(--red);font-weight:600">Critical</td><td>No</td><td>Most under-appreciated stage in the chain</td></tr>
+          <tr class="hi"><td>Proprietary neutron absorber (Metamic-HT)</td><td>1 — Holtec's own affiliate</td><td style="color:var(--red);font-weight:600">Critical</td><td>Partly</td><td>Substitution is a redesign, not a material swap</td></tr>
+          <tr class="hi"><td>Regulatory approval throughput</td><td>1 per jurisdiction (sovereign)</td><td style="color:var(--red);font-weight:600">Critical</td><td>No</td><td>Design for certificate headroom; pre-engage</td></tr>
+          <tr><td>&gt;100t nodular iron cask bodies</td><td><strong>1 — Siempelkamp</strong></td><td style="color:var(--red);font-weight:600">Critical</td><td><strong>Yes</strong></td><td>One product family, one country only</td></tr>
+          <tr><td>NQA-1 heavy shop, 150–350t cranes, water/rail</td><td>Thin</td><td style="color:var(--amber);font-weight:600">High</td><td>Yes</td><td>Brownfield acquisition — 4–7 yrs greenfield</td></tr>
+          <tr><td>ASME IX thick-section stainless welders</td><td>Thin and ageing</td><td style="color:var(--amber);font-weight:600">High</td><td>Partly</td><td>2–4 yrs to qualify; Orano's answer is to remove welds entirely</td></tr>
+          <tr><td>Drop-test / thermal qualification facilities</td><td>3 — Sandia, BAM, CRIEPI/JAEA</td><td style="color:var(--amber);font-weight:600">High</td><td>Yes</td><td>Queue-driven; book early</td></tr>
+          <tr><td>Cask-class forgings (20–160t)</td><td>Deep on paper, thin when Western-qualified</td><td style="color:var(--grey);font-weight:600">Medium</td><td>Yes</td><td><strong>Not the bottleneck the brief assumed</strong></td></tr>
+          <tr><td>Heavy plate; concrete overpacks</td><td>Deep</td><td style="color:var(--grey);font-weight:600">Low</td><td>Yes</td><td>Localise freely</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+
+  <h3>The siting filter is more durable than any machine tool</h3>
+  <p>A cask plant is not sited where labour is cheap. It is sited where mass can leave the building. The verified footprint has no exceptions: Holtec Camden sits on the Delaware River; Orano's Cherbourg plant is on the port domain; ENSA is on the Santander estuary; Kanadevia's Ariake works and MHI Kobe are former shipyards; Holtec Pittsburgh is the old Westinghouse East Pittsburgh Works <span class="c cF">F</span>. <strong>The industry inherited the shipbuilding and heavy-electrical estate.</strong> An entrant cannot buy that — it must find a brownfield heavy-industrial waterfront site with 200t+ cranes already installed, and the global inventory of those is small.</p>
+</section>
+
+<section id="s7">
+  <div class="sechead"><span class="secnum">VII</span><div><h2>Pricing is opaque, but three independent routes converge on ~$2.1m a system</h2></div></div>
+  <p>No vendor discloses unit prices. Every figure here is triangulated from disclosed contract totals divided by disclosed unit counts, government cost studies, and audited costs recovered through US federal claims litigation. Price is the single largest source of error in this study, at roughly ±30%.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 9</span><span class="et">The price evidence, and how it triangulates</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Evidence</th><th>Scope included</th><th class="n">Implied per unit</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td><strong>Holtec / Taipower, Dec 2025</strong> — &gt;150 canister systems plus two hardened indoor storage buildings, up to $356m</td><td>Hardware + buildings + commissioning</td><td class="n">$2.37m</td><td><span class="c cF">F</span></td></tr>
+          <tr><td>GNS / PreussenElektra — 62 CASTOR V/19, "well over €100m"</td><td>Metal casks, hardware</td><td class="n">&gt;€1.61m</td><td><span class="c cF">F</span></td></tr>
+          <tr><td>Škoda JS — cask programme at 12% of CZK 3.3bn sales, 7 casks in the year</td><td>Metal casks incl. services</td><td class="n">~$2.5m</td><td><span class="c cE">E</span></td></tr>
+          <tr><td>US federal claims litigation — audited utility costs</td><td>"$1.2m or more per canister-cask alone … to $4m or more each including labor"</td><td class="n">$1.2m → $4.0m</td><td><span class="c cF">F</span></td></tr>
+          <tr><td>DOE cost studies — procurement $960,521; loading $277,000</td><td>Hardware; loading separately</td><td class="n">~$1.55m escalated</td><td><span class="c cF">F</span></td></tr>
+          <tr class="tot"><td><strong>Adopted — canister system, delivered</strong></td><td>Hardware + engineering + loading campaign</td><td class="n"><strong>$2.10m</strong></td><td><span class="c cE">E</span></td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:14px 0 0;max-width:none">Top-down check: ~$9bn of US federal liability paid 1998–2020 over ~180 systems/yr implies $2.8–3.8m per system all-in including pads, security and staff, of which the vendor captures 55–70% → $1.9–2.4m. Consistent with the adopted figure, and derived from audited, litigated, government-paid cost data.</p>
+    </div>
+  </figure>
+
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> Why the published market figures cannot be right</div>
+    <p>Commercial trackers put the market at $2.3–2.4bn <span class="c cM">M</span>. Divided by ~400 systems a year that is <strong>$6.0m per system</strong> — 2.9× the highest credible delivered price, and above even the $4m all-in figure established in litigation. The gap is scope, not volume: those figures almost certainly fold in ISFSI civil construction, ongoing site O&amp;M and security, wet-storage racks, transport logistics and decommissioning services. Use them only as an outer bound on the widest possible market definition.</p>
+  </div>
+
+  <h3>Unit economics: the canister system</h3>
+  <figure>
+    <figcaption><span class="en">Exhibit 10</span><span class="et">A 37-assembly canister system converts a $1.29m cost stack into ~$0.61m of manufacturing gross profit — before the licence rent is counted</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Line</th><th>Basis</th><th class="n">US$</th><th class="n">% of price</th></tr></thead>
+        <tbody>
+          <tr><td>304L stainless plate</td><td>24t at $6,500/t</td><td class="n">156,000</td><td class="n">8.2%</td></tr>
+          <tr><td><strong>Neutron absorber</strong></td><td>2.5t at $90,000/t</td><td class="n">225,000</td><td class="n">11.8%</td></tr>
+          <tr><td>Machining, forming, welding, basket labour</td><td>2,700 hrs</td><td class="n">267,500</td><td class="n">14.1%</td></tr>
+          <tr><td>NDE, QA, code documentation, testing</td><td>ASME III, helium leak</td><td class="n">112,500</td><td class="n">5.9%</td></tr>
+          <tr><td>Overpack — steel, concrete, fabrication</td><td>30t steel, 114t concrete</td><td class="n">234,400</td><td class="n">12.3%</td></tr>
+          <tr><td>Bought-in hardware, freight</td><td>Seals, ports, heavy haul</td><td class="n">117,000</td><td class="n">6.2%</td></tr>
+          <tr><td>Plant overhead absorbed</td><td>18% of direct</td><td class="n">179,172</td><td class="n">9.4%</td></tr>
+          <tr class="tot"><td><strong>Total COGS</strong></td><td></td><td class="n"><strong>1,291,572</strong></td><td class="n">68.0%</td></tr>
+          <tr><td>Price</td><td>Hardware + campaign, adopted</td><td class="n">1,900,000</td><td class="n">100%</td></tr>
+          <tr class="hi"><td><strong>Manufacturing gross profit</strong></td><td></td><td class="n"><strong>608,428</strong></td><td class="n"><strong>32.0%</strong></td></tr>
+          <tr><td>Engineering, R&amp;D, licensing amortisation</td><td></td><td class="n">(95,000)</td><td class="n">−5.0%</td></tr>
+          <tr><td>Sales, SG&amp;A, warranty and liability</td><td></td><td class="n">(163,000)</td><td class="n">−8.6%</td></tr>
+          <tr class="tot"><td><strong>EBIT</strong></td><td></td><td class="n"><strong>350,428</strong></td><td class="n"><strong>18.4%</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:14px 0 0;max-width:none">All inputs <span class="c cE">E</span>; current plate and forging prices could not be sourced. Arithmetic is exposed so verified inputs can be substituted and the stack re-run.</p>
+    </div>
+  </figure>
+
+  <div class="box pos">
+    <div class="bl"><span class="glyph">▲</span> The market leader's filing suggests this stack is conservative</div>
+    <p>Holtec's gross operating margin moved from <strong>27.5%</strong> (H1 2025) to <strong>43.9%</strong> (H1 2026) <span class="c cF">F</span> as low-margin decommissioning work was restructured out of the listed company. The residual products business earns ~44% gross. Our 32% bottom-up hardware margin is therefore the floor, not the ceiling — consistent with services carrying materially higher margins than hardware.</p>
+  </div>
+
+  <div class="box unc">
+    <div class="bl"><span class="glyph">◆</span> An unresolved contradiction we are not papering over</div>
+    <p>Our metal-cask bridge implies a 58% gross margin on a €4.0m price. Yet ENSA — a metal-cask OEM — reported group losses of −€7.4m (2024) and −€30.8m (2023) <span class="c cF">F</span>. This is not impossible (casks may be a minor line in a shop dominated by loss-making merchant fabrication) but it is <strong>not demonstrated</strong>. We therefore make no claim that European metal casks are a high-margin business. What the bridge legitimately shows is the licensing-amortisation effect below.</p>
+  </div>
+
+  <h3>Programme size, not manufacturing efficiency, determines metal-cask profitability</h3>
+  <p>A dual-purpose cask requires package approval plus competent-authority validation in every transit country, with first-of-a-kind cost of €25–60m <span class="c cE">E</span>. Amortised across the programme, that single fixed cost swings margin more than steel prices, labour rates and factory efficiency combined.</p>
+  <table>
+    <thead><tr><th>Programme size</th><th class="n">Licensing amortisation / cask</th><th class="n">EBIT / cask</th><th class="n">EBIT margin</th></tr></thead>
+    <tbody>
+      <tr><td>44 units, €60m first-of-a-kind (worst case)</td><td class="n">€1,363,636</td><td class="n">€397,000</td><td class="n" style="color:var(--red);font-weight:600">9.9%</td></tr>
+      <tr><td>44 units, €35m</td><td class="n">€795,455</td><td class="n">€965,000</td><td class="n">24.1%</td></tr>
+      <tr><td>100 units, €40m</td><td class="n">€400,000</td><td class="n">€1,360,000</td><td class="n">34.0%</td></tr>
+      <tr><td>300 units, €50m</td><td class="n">€166,667</td><td class="n">€1,594,000</td><td class="n" style="color:var(--green);font-weight:600">39.8%</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">The same supplier building the same cask earns ~10% or ~40% depending only on order book depth. <strong>This is why the industry consolidates around a few licensed designs, and why an incumbent with the largest installed base can underbid any entrant while earning more.</strong></p>
+
+  <h3>Where the margin lands</h3>
+  <table>
+    <thead><tr><th>Position</th><th class="n">Gross</th><th class="n">EBIT</th><th class="n">Pre-tax ROCE</th><th>Profit pool</th></tr></thead>
+    <tbody>
+      <tr><td>Pure IP licensor</td><td class="n">90%+</td><td class="n">45–65%</td><td class="n" style="color:var(--green);font-weight:600">&gt;100%</td><td>Very small — a 5% royalty on $1.9m is $95k</td></tr>
+      <tr class="hi"><td><strong>Integrated OEM (licence + fabrication + services)</strong></td><td class="n">38–44%</td><td class="n">18–26%</td><td class="n" style="color:var(--green);font-weight:600">25–35%</td><td><strong>Largest absolute profit pool</strong></td></tr>
+      <tr><td>Neutron absorber supplier</td><td class="n">55–70%</td><td class="n">25–35%</td><td class="n">20–35%</td><td>Small revenue, excellent returns</td></tr>
+      <tr><td>Licensed fabricator</td><td class="n">18–26%</td><td class="n">6–12%</td><td class="n" style="color:var(--red);font-weight:600">8–14%</td><td>Moderate revenue, weakest returns</td></tr>
+      <tr><td>Heavy casting / forging bottleneck</td><td class="n">22–30%</td><td class="n">10–16%</td><td class="n" style="color:var(--red);font-weight:600">8–12%</td><td>Physical monopoly, <em>worst</em> returns in the chain</td></tr>
+    </tbody>
+  </table>
+  <div class="q">Pay for certificates and installed base, not for factories. Underwrite a target on the breadth and remaining life of its approvals, the number of sites where it is the incumbent, and its contracted lifecycle backlog — never on tonnes of machining capacity.</div>
+</section>
+
+<section id="s8">
+  <div class="sechead"><span class="secnum">VIII</span><div><h2>The certificate is the barrier — and it cannot simply be bought</h2></div></div>
+
+  <div class="box unc">
+    <div class="bl"><span class="glyph">◆</span> Weakest-evidenced section</div>
+    <p>This workstream was attempted three times and terminated twice by platform limits. Patent counts, royalty rates and export-control detail were not obtained. What follows is what could be established, with the gaps named rather than filled.</p>
+  </div>
+
+  <h3>What is actually protectable</h3>
+  <p>Very little of the moat is patented. The one clearly identified hard IP asset is <strong>Metamic-HT</strong>, a Holtec-proprietary aluminium metal-matrix composite qualified for a combined structural and criticality-control role and used as the sole basket material in its highest-capacity canisters <span class="c cF">F</span>. Its patent number could not be resolved — sources conflict — and we decline to cite one. Notably, competitors have sought approval to use Metamic, meaning <strong>Holtec may supply rivals' criticality-safety material</strong>; this is unverified and is a priority diligence item.</p>
+  <p>The only confirmed inter-vendor legal action in this industry is a <strong>trade-secret</strong> case over commercial information — Holtec against NAC and a departed executive — not a patent fight over cask design <span class="c cF">F</span>. That is itself the finding: the moat is know-how and regulatory position, not patents.</p>
+
+  <h3>The transferability ranking</h3>
+  <table>
+    <thead><tr><th>Moat component</th><th>Transferable?</th><th>What it takes</th></tr></thead>
+    <tbody>
+      <tr><td>Patents</td><td style="color:var(--green);font-weight:600">Yes</td><td>Licensable, finite life — and the least of the moat</td></tr>
+      <tr><td>Engineering models &amp; analysis methodology</td><td style="color:var(--amber);font-weight:600">Partly</td><td>Transferable with sustained engineering support</td></tr>
+      <tr><td>Manufacturing know-how</td><td style="color:var(--amber);font-weight:600">Partly</td><td>Weld procedures, casting practice, fixturing — transfers hard and slowly</td></tr>
+      <tr><td>QA programme and pedigree</td><td style="color:var(--amber);font-weight:600">Partly</td><td>30 months and $9–14m to establish an N-stamp <span class="c cE">E</span></td></tr>
+      <tr class="hi"><td><strong>The certificate itself</strong></td><td style="color:var(--red);font-weight:600"><strong>Effectively not</strong></td><td>Issued to the holder for up to 40 years; fabrication must sit under a Commission-approved QA programme <span class="c cF">F</span></td></tr>
+      <tr><td>Customer reference &amp; operating experience</td><td style="color:var(--red);font-weight:600">No</td><td>Accumulated, not purchasable. Plausibly the highest barrier of all</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box fact">
+    <div class="bl"><span class="glyph">■</span> The practical answer to "can we licence and manufacture locally?"</div>
+    <p><strong>Yes — but not by acquiring the certificate.</strong> The workable structure is to fabricate <em>under the certificate holder's approved quality assurance umbrella</em>. The certificate stays with the design owner; the local party manufactures inside its quality system. This is precisely how GNS/Siempelkamp, NAC/Kanadevia and Doosan/NAC all operate today.</p>
+    <p style="margin-top:9px">The precedent often cited as a certificate transfer — two certificates recorded as "Transnuclear, Inc., now TN Americas LLC" — is a <strong>rename within one corporate family</strong>, not a third-party assignment, and should not be relied upon.</p>
+  </div>
+
+  <h3>Barrier heights, ranked</h3>
+  <figure>
+    <figcaption><span class="en">Exhibit 11</span><span class="et">An incumbent amends a certificate for ~$3m in 18 months; a de-novo entrant needs $150–400m over 7–12 years for the same capability</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 250" role="img" aria-label="Barrier comparison. Incumbent certificate amendment: 12 to 24 months, 1.5 to 5 million dollars. New entrant certificate: 7 to 12 years, 150 to 400 million dollars. Building a qualified fabrication shop: 4 to 7 years. Customer reference base: not purchasable at any price.">
+        <g class="st"><text x="8" y="16" fill="var(--ink-2)" style="letter-spacing:.1em">TIME TO OVERCOME →</text></g>
+        <g>
+          <text x="8" y="52" class="stl">Incumbent amends existing certificate</text>
+          <rect x="330" y="40" width="52" height="17" rx="2" fill="var(--s4)"/>
+          <text x="392" y="53" class="st">12–24 months · $1.5–5m</text>
+
+          <text x="8" y="92" class="stl">Qualified fabrication shop (brownfield)</text>
+          <rect x="330" y="80" width="150" height="17" rx="2" fill="var(--s3)"/>
+          <text x="490" y="93" class="st">3–5 years</text>
+
+          <text x="8" y="132" class="stl">Qualified fabrication shop (greenfield)</text>
+          <rect x="330" y="120" width="210" height="17" rx="2" fill="var(--s3)"/>
+          <text x="550" y="133" class="st">4–7 years</text>
+
+          <text x="8" y="172" class="stl" style="font-weight:600" fill="var(--ink)">New entrant originates own certificate</text>
+          <rect x="330" y="160" width="400" height="17" rx="2" fill="var(--s1)"/>
+          <text x="740" y="173" class="stb">7–12 years · $150–400m</text>
+
+          <text x="8" y="212" class="stl" style="font-weight:600" fill="var(--red)">Customer reference &amp; operating experience</text>
+          <rect x="330" y="200" width="560" height="17" rx="2" fill="var(--red)" opacity="0.75"/>
+          <text x="330" y="238" class="stl" fill="var(--red)">Not purchasable at any price — accumulated only by delivering, over decades</text>
+        </g>
+      </svg>
+    </div>
+    <div class="src">Time and cost figures <span class="c cE">E</span>. The 50–100× asymmetry between amending and originating a certificate is the single clearest quantification of incumbency advantage in this industry.</div>
+  </figure>
+  <p><strong>Ranking: the customer reference base is the highest barrier, the certificate second, manufacturing capability a distant third.</strong> Capital closes the third quickly, the second slowly, and the first not at all.</p>
+</section>
+
+<section id="s9">
+  <div class="sechead"><span class="secnum">IX</span><div><h2>The precedents say: secure demand first, control follows the certificate, never take 50/50</h2></div></div>
+  <p>Commercial terms are undisclosed in essentially every precedent. What can be read reliably is <em>structure</em> and <em>outcome</em> — and those are more instructive than a royalty rate.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 12</span><span class="et">The five instructive precedents — and what each one actually proves</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Case</th><th>Type</th><th>Structure</th><th>Outcome</th><th>The lesson</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td><strong>Doosan × NAC</strong><br><span class="mono" style="color:var(--ink-3)">Korea, 2015→2027</span></td><td>Technology licence + co-development</td><td>Asset-light US IP owner + Korean heavy-fabrication champion; jointly developed the MAGNASTOR Metal Storage Overpack</td><td style="color:var(--green);font-weight:600">Succeeding — NRC-licensed 2023; won KHNP's national programme via <em>international competitive bidding</em> Nov 2023</td><td><strong>This is the recommended structure, already working. Clock: ~8 yrs to award, ~12 to certification</strong></td></tr>
+          <tr><td><strong>ENSA</strong><br><span class="mono" style="color:var(--ink-3)">Spain, 1973→now</span></td><td>Organic — fabricator to OEM</td><td>State-owned heavy shop → contract fabrication → one collaborative design programme with an incumbent → own certified ENUN family; <strong>no JV at any point</strong></td><td style="color:var(--amber);font-weight:600">Mixed — achieved OEM status and a Chinese licence, but group is loss-making</td><td>The only completed fabricator-to-OEM migration. Took ~25–30 yrs, a captive customer and a patient state shareholder</td></tr>
+          <tr><td><strong>Hitachi Zosen buys NAC</strong><br><span class="mono" style="color:var(--ink-3)">2013, $45m</span></td><td>Acquisition</td><td>The <em>fabricator bought its own licensor</em> — converting a royalty-paying, permission-dependent position into ownership of the certificates</td><td style="color:var(--green);font-weight:600">Succeeded</td><td>The price of certified cask IP, and the ideal acquirer profile: an incumbent fabricator of the target's designs</td></tr>
+          <tr><td><strong>Holtec India (Dahej)</strong><br><span class="mono" style="color:var(--ink-3)">India</span></td><td>Wholly-owned captive plant</td><td>No local equity, 100% IP retention, export-oriented</td><td style="color:var(--grey);font-weight:600">Operating</td><td><strong>The anti-JV.</strong> This is what a licensor offers when it holds the power. Expect Dahej, not a JV, until you control the customer</td></tr>
+          <tr><td><strong>AP1000 → SNPTC</strong><br><span class="mono" style="color:var(--ink-3)">China</span></td><td>Technology transfer</td><td>Derivative-design IP reportedly ceded above a <em>power threshold</em> the licensee controlled</td><td style="color:var(--red);font-weight:600">Cautionary — produced a permanent competitor</td><td>Never define an IP carve-out by a parameter the licensee can move</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src">Deal taxonomy applied throughout: genuine JV / contract manufacturing / technology licence / local assembly / subcontract fabrication / agency / MoU-with-no-transaction. The last category is common in nuclear and frequently mistaken for a real deal.</div>
+  </figure>
+
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> What failed, and why</div>
+    <ul>
+      <li><strong>50/50 with no home market and a single project</strong> — deadlock with nothing to arbitrate it.</li>
+      <li><strong>Licensing into a jurisdiction that later became sanctioned</strong> — the technology is stranded and the licensor carries the reputational tail.</li>
+      <li><strong>Business cases contingent on siting or loading permission.</strong> Taiwan is the definitive case: hardware and pads at Chinshan and Kuosheng were <em>built</em>, then loading was blocked for roughly a decade by a municipal water-and-soil-conservation permit outside the nuclear regulator's remit. Both plants died with fuel still in the pools.</li>
+      <li><strong>Vendor-equity localisation inside a build-own-operate model</strong> — the local consortium collapsed and the vendor was left holding essentially all of it.</li>
+      <li><strong>The MoU.</strong> One reprocessing negotiation ran for over a decade with no executed transaction.</li>
+    </ul>
+  </div>
+
+  <div class="box pos">
+    <div class="bl"><span class="glyph">▲</span> What worked</div>
+    <p>A fabricator acquiring its design house. Sequential progression from fabrication to collaborative design to own certificate. Customer-majority equity at the ownership layer, where vendor minority equity makes 60-year commitments credible without moving any IP. Licence-then-indigenise. And <strong>a single controlling shareholder in IP-dense joint ventures</strong> — mirror structures where control follows the home market are the most transplantable pattern found.</p>
+  </div>
+
+  <h3>Terms a licensor will demand — constructed, not observed</h3>
+  <p>No precedent disclosed its royalty, margin split or deadlock terms. The following is therefore a <strong>constructed</strong> expectation built from post-AP1000 licensor behaviour, and must be presented to any counterparty as our position rather than as a market benchmark <span class="c cI">I</span>: field-of-use and territory defined <em>by product family and country list, never by a technical parameter</em>; export prohibition surviving termination; foreground IP — including the licensee's local safety analysis report — vesting in the licensor with a licence back; exclusive royalty-free grant-back of improvements; design authority retained; three revenue lines (access fee, per-unit royalty, paid technical assistance); sole-source retention of critical components, above all the neutron absorber; and change-of-control and sanctions termination rights.</p>
+</section>
+
+<section id="s10">
+  <div class="sechead"><span class="secnum">X</span><div><h2>Minimum efficient scale exceeds the addressable market — the greenfield case does not close</h2></div></div>
+  <p>This is the study's least comfortable finding and the one with the most direct bearing on a capital decision.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 13</span><span class="et">The gap: a viable plant needs 45–50 units a year; a realistic new entrant can win 22–35</span></figcaption>
+    <div class="figbody">
+      <svg viewBox="0 0 960 300" role="img" aria-label="Comparison of global demand by accessibility against minimum efficient scale. Global demand is about 400 units per year, of which the US, China, Russia and France are closed, leaving 145 to 175 units in genuinely open markets. A new entrant realistically wins 22 to 35 units per year, against a minimum efficient scale of 45 to 50.">
+        <g class="st"><text x="8" y="16" fill="var(--ink-2)" style="letter-spacing:.1em">UNITS PER YEAR</text></g>
+        <g>
+          <text x="8" y="50" class="stl">Global cask-type demand</text>
+          <rect x="250" y="38" width="600" height="20" rx="2" fill="var(--s4)"/>
+          <text x="862" y="53" class="stb">~400</text>
+
+          <text x="8" y="88" class="stl">of which closed to any entrant</text>
+          <rect x="250" y="76" width="382" height="20" rx="2" fill="var(--red)" opacity="0.55"/>
+          <text x="644" y="91" class="st" fill="var(--red)">US · China · Russia · France</text>
+
+          <text x="8" y="126" class="stl">Genuinely open market</text>
+          <rect x="250" y="114" width="240" height="20" rx="2" fill="var(--s3)"/>
+          <text x="502" y="129" class="stb">145–175</text>
+
+          <text x="8" y="164" class="stl" style="font-weight:600" fill="var(--ink)">Realistic new-entrant capture (15–20%)</text>
+          <rect x="250" y="152" width="52" height="20" rx="2" fill="var(--s1)"/>
+          <text x="314" y="167" class="stb">22–35</text>
+        </g>
+        <line x1="322" y1="30" x2="322" y2="212" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="330" y="180" width="250" height="30" fill="var(--surface)" opacity="0.92" rx="2"/>
+        <text x="336" y="193" class="stb" fill="var(--red)">MINIMUM EFFICIENT SCALE 45–50</text>
+        <text x="336" y="206" class="st" fill="var(--red)">brownfield + licensed design + premium price only</text>
+        <line x1="4" y1="234" x2="956" y2="234" stroke="var(--rule)"/>
+        <text x="8" y="256" class="stl" fill="var(--ink)" style="font-weight:600">The viable window is a single point. There is no comfortable operating range and no margin for demand error.</text>
+        <text x="8" y="278" class="stl" fill="var(--ink-2)">A 100/yr plant would require more than 35% of the entire global open market against four entrenched incumbents that already hold spare capacity.</text>
+      </svg>
+    </div>
+  </figure>
+
+  <h3>Three fixed tolls set the floor, and none shrinks with plant size</h3>
+  <ol>
+    <li><strong>Nuclear QA and certification — $9–14m and 30 months.</strong> An N-stamp costs the same whether you build 5 casks or 500.</li>
+    <li><strong>Design and IP access — $79m owned, $41m licensed, $22m via JV</strong> <span class="c cE">E</span>. Entirely scale-invariant. At 10 units/year this is $7.9m of capital per unit of annual capacity against a total plant capex of $9.2m per unit — <em>the IP costs almost as much as the factory</em>.</li>
+    <li><strong>Fixed organisational overhead.</strong> A nuclear licensee cannot run on a skeleton crew: a QA organisation, an authorised inspector interface, Level III examiners, configuration management and document control are required whether you ship 10 or 100. The ~45-head floor costs $16m against only $10m of contribution at 10 units/year — structurally loss-making before a single cask ships.</li>
+  </ol>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 14</span><span class="et">Only one of twelve model-and-scale combinations creates value</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Model</th><th>EBIT-positive at</th><th class="n">MES</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong> — Independent OEM (own design, own certificate)</td><td>~85/yr</td><td class="n">&gt;100/yr</td><td style="color:var(--red);font-weight:600">Not viable outside the US or China</td></tr>
+          <tr><td><strong>B</strong> — Licensed manufacturer, base pricing</td><td>~93/yr</td><td class="n">&gt;100/yr</td><td style="color:var(--red);font-weight:600">Not viable</td></tr>
+          <tr><td><strong>B</strong> — Licensed manufacturer, premium pricing</td><td>~48/yr</td><td class="n">~60/yr</td><td style="color:var(--amber);font-weight:600">Marginal</td></tr>
+          <tr><td><strong>C</strong> — JV, greenfield</td><td>~78/yr</td><td class="n">&gt;100/yr</td><td style="color:var(--red);font-weight:600">Not viable</td></tr>
+          <tr><td><strong>C-BF</strong> — JV, brownfield, base pricing</td><td>~43/yr</td><td class="n">~65/yr</td><td style="color:var(--amber);font-weight:600">Marginal</td></tr>
+          <tr class="hi"><td><strong>C-BF</strong> — JV, brownfield, premium pricing</td><td><strong>~24/yr</strong></td><td class="n"><strong>~45/yr</strong></td><td style="color:var(--green);font-weight:600"><strong>The only viable configuration</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src">All figures <span class="c cE">E</span>. MES defined as positive EBIT at ≤80% utilisation and a return within 300bp of a 10% WACC.</div>
+  </figure>
+
+  <h3>The captive-demand threshold</h3>
+  <p>At a steady-state 1.6 casks per reactor-year — validated against Spain's observed 2.4 during backlog clearance — the fleet size required to fill a plant is:</p>
+  <table>
+    <thead><tr><th>Plant scale</th><th class="n">Steady state</th><th class="n">Clearing a backlog</th></tr></thead>
+    <tbody>
+      <tr><td>10 / yr</td><td class="n">6 reactors</td><td class="n">4 reactors</td></tr>
+      <tr><td>25 / yr</td><td class="n">16 reactors</td><td class="n">11 reactors</td></tr>
+      <tr class="hi"><td><strong>50 / yr (MES)</strong></td><td class="n"><strong>31 reactors</strong></td><td class="n"><strong>22 reactors</strong></td></tr>
+      <tr><td>100 / yr</td><td class="n">63 reactors</td><td class="n">43 reactors</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box unc">
+    <div class="bl"><span class="glyph">◆</span> The honest answer for a sub-threshold sponsor</div>
+    <p>Below roughly 15 reactors, local manufacture cannot be justified on economics — import, or take a fabrication subcontract inside someone else's chain. Between 15 and 31 reactors it is justifiable only brownfield, only with a licensed design, and only at premium pricing. The arguments below the threshold are industrial-policy arguments — sovereignty, jobs, supply security, offset obligations. They may be good arguments, but they should be priced and funded as such: at 25 units/year the NPV gap to a 10% WACC is roughly <strong>$110–150m</strong>. That is the honest cost of a sovereign cask capability at sub-threshold fleet size.</p>
+  </div>
+
+  <h3>The critical path is certification, not construction</h3>
+  <table>
+    <thead><tr><th>Milestone</th><th class="n">Model A — own OEM</th><th class="n">Model B — licensed</th><th class="n">Model C-BF — JV brownfield</th></tr></thead>
+    <tbody>
+      <tr><td>First commercial delivery</td><td class="n">~Year 7</td><td class="n">~Year 5</td><td class="n" style="color:var(--green);font-weight:600">~Year 3.25</td></tr>
+      <tr><td>Ramp to full capacity</td><td class="n">Year 10</td><td class="n">Year 8</td><td class="n">Year 6</td></tr>
+      <tr><td>Gating item</td><td class="n">Certificate review</td><td class="n">ASME N-stamp</td><td class="n">Inherited certifications</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">Building the shed is the easy part. Every quarter of certification delay costs roughly $6m of carried capital at 50 units/year <span class="c cE">E</span>.</p>
+</section>
+
+<section id="s11">
+  <div class="sechead"><span class="secnum">XI</span><div><h2>Strategic options</h2></div></div>
+  <figure>
+    <figcaption><span class="en">Exhibit 15</span><span class="et">Four routes in — and only one that is both deliverable and value-creating</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Option</th><th>Strategic control</th><th class="n">Capex + IP</th><th class="n">Time to market</th><th>Technology risk</th><th>Regulatory risk</th><th>Margin potential</th><th>Overall</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Develop proprietary technology</strong></td><td style="color:var(--green)">Total</td><td class="n">Highest — ~$79m IP alone</td><td class="n">~7 yrs</td><td style="color:var(--red);font-weight:600">Very high</td><td style="color:var(--red);font-weight:600">Very high — 7–12 yrs, $150–400m</td><td>Highest if it works</td><td style="color:var(--red);font-weight:600">Not rational below a ~60-reactor captive fleet</td></tr>
+          <tr><td><strong>License an established design</strong></td><td style="color:var(--amber)">Moderate — licensor keeps design authority</td><td class="n">~$41m IP</td><td class="n">~5 yrs</td><td style="color:var(--green);font-weight:600">Low</td><td style="color:var(--amber);font-weight:600">Moderate — amendment, not origination</td><td>Moderate — royalty leaks out</td><td style="color:var(--amber);font-weight:600">Viable only at premium pricing</td></tr>
+          <tr class="hi"><td><strong>JV with an established OEM (brownfield)</strong></td><td style="color:var(--amber)">Shared — control must follow the certificate</td><td class="n">~$22m IP; host absorbs plant</td><td class="n" style="color:var(--green);font-weight:600">~3.25 yrs</td><td style="color:var(--green);font-weight:600">Low</td><td style="color:var(--green);font-weight:600">Lowest — certifications inherited</td><td>Shared but real</td><td style="color:var(--green);font-weight:600"><strong>Recommended — the only value-creating configuration</strong></td></tr>
+          <tr><td><strong>Pure fabrication / subcontracting</strong></td><td style="color:var(--red)">None</td><td class="n">Lowest</td><td class="n">~2 yrs</td><td style="color:var(--green);font-weight:600">Very low</td><td style="color:var(--green);font-weight:600">Very low</td><td style="color:var(--red);font-weight:600">6–12% EBIT, 8–14% ROCE</td><td style="color:var(--amber);font-weight:600">The default fallback below threshold — and a legitimate entry ramp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src">Note the sequencing insight from ENSA: fabrication → collaborative design → own certificate is a <em>path</em>, not a dead end. Pure fabrication is a poor destination but a proven starting point.</div>
+  </figure>
+
+  <div class="q">Do not look for one partner. The two best-capability firms are the two least likely to license, because for them a licensee is a future competitor. The deliverable structure is two-party: an IP owner that wants to be asset-light, paired with a heavy-fabrication host that has capacity, certifications and cost advantage but no IP.</div>
+</section>
+
+<section id="s12">
+  <div class="sechead"><span class="secnum">XII</span><div><h2>Partner assessment</h2></div></div>
+  <p>Capability and obtainability are different questions. The scorecard below ranks capability; the adjustment beneath it ranks who will actually do a deal.</p>
+
+  <figure>
+    <figcaption><span class="en">Exhibit 16</span><span class="et">Weighted capability scorecard — regulatory approvals and licensing willingness carry the heaviest weights</span></figcaption>
+    <div class="figbody">
+      <table>
+        <thead><tr><th>Partner</th><th class="n">Reg. approvals<br>15%</th><th class="n">Licence<br>willing 12%</th><th class="n">Tech<br>12%</th><th class="n">Installed<br>base 10%</th><th class="n">Mfg know-how<br>7%</th><th class="n">Conflicts<br>8%</th><th class="n">Weighted</th><th class="n">Rank</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Orano TN</strong> · France</td><td class="n">5</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n"><strong>4.30</strong></td><td class="n">1</td></tr>
+          <tr><td><strong>Holtec</strong> · US</td><td class="n">5</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n"><strong>4.22</strong></td><td class="n">2</td></tr>
+          <tr class="hi"><td><strong>NAC International</strong> · US/Kanadevia</td><td class="n">4</td><td class="n" style="color:var(--green);font-weight:600">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n"><strong>3.94</strong></td><td class="n">3</td></tr>
+          <tr><td><strong>GNS / Siempelkamp</strong> · Germany</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n"><strong>3.90</strong></td><td class="n">4</td></tr>
+          <tr><td>Kanadevia · Japan</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">4</td><td class="n">3.69</td><td class="n">5</td></tr>
+          <tr><td>ENSA · Spain</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n">3.39</td><td class="n">6=</td></tr>
+          <tr><td>Doosan Enerbility · Korea</td><td class="n">2</td><td class="n" style="color:var(--green);font-weight:600">5</td><td class="n">2</td><td class="n">2</td><td class="n">5</td><td class="n">4</td><td class="n">3.39</td><td class="n">6=</td></tr>
+          <tr><td>Škoda JS · Czechia</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3.13</td><td class="n">9</td></tr>
+          <tr style="opacity:.55"><td>Rosatom · Russia</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n" style="color:var(--red);font-weight:600">1</td><td class="n">3.34</td><td class="n" style="color:var(--red);font-weight:600">VETO</td></tr>
+          <tr style="opacity:.55"><td>CNNC / CGN · China</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n" style="color:var(--red);font-weight:600">1</td><td class="n">2.95</td><td class="n" style="color:var(--red);font-weight:600">VETO</td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="font-size:10.5px;color:var(--ink-3);margin:14px 0 0;max-width:none">Scores <span class="c cI">I</span> analyst judgement. Remaining weights: product breadth 8%, JV history 8%, financial strength 8%, reactor compatibility 5%, strategic fit 7%. Conflicts are inverse-scored and operate as a veto, not a deduction — a score of 1 overrides the total.</p>
+    </div>
+  </figure>
+
+  <h3>Obtainability-adjusted ranking — the one that should drive strategy</h3>
+  <table>
+    <thead><tr><th>Rank</th><th>Partner</th><th class="n">Capability</th><th class="n">× willingness</th><th class="n">Adjusted</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td class="n">1</td><td><strong>NAC International</strong></td><td class="n">3.94</td><td class="n">1.00</td><td class="n"><strong>3.94</strong></td><td>Asset-light <em>by design</em> — licensing is its business model. Proven by the Doosan deal. Kanadevia parent consent required</td></tr>
+      <tr><td class="n">2</td><td>Doosan Enerbility</td><td class="n">3.39</td><td class="n">1.00</td><td class="n">3.39</td><td>Maximum willingness, zero IP to contribute — a fabrication host, not an IP source</td></tr>
+      <tr><td class="n">3</td><td>Kanadevia</td><td class="n">3.69</td><td class="n">0.80</td><td class="n">2.95</td><td>Two-for-one route to both IP (via NAC) and fabrication</td></tr>
+      <tr><td class="n">4</td><td><strong>GNS / Siempelkamp</strong></td><td class="n">3.90</td><td class="n">0.60</td><td class="n">2.34</td><td><strong>Highest upside.</strong> The German phase-out is closing its home market, making it a structurally motivated seller</td></tr>
+      <tr><td class="n">5=</td><td>Orano TN / Holtec</td><td class="n">4.30 / 4.22</td><td class="n">0.60</td><td class="n">2.58 / 2.53</td><td>Best capability, least obtainable. Both build their own plants rather than license</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> Hard constraints — vetoes, not score deductions</div>
+    <ul>
+      <li><strong>US export authorisation</strong> binds Holtec, NAC, Westinghouse and BWXT. Precedent exists (Holtec was authorised for India with named partners in 2025) but budget 6–18 months on the critical path.</li>
+      <li><strong>Sanctions</strong> make Rosatom an absolute veto for any Western-linked sponsor or lender, irrespective of capability.</li>
+      <li><strong>Entity-list and bilateral restrictions</strong> make CGN/CNNC an absolute veto, and also block Chinese equipment in a US- or EU-facing supply chain.</li>
+      <li><strong>French state ownership</strong> means the Orano counterparty is effectively the French state, with foreign-investment screening and political optionality against you.</li>
+      <li><strong>Existing exclusivity</strong> must be diligenced before any term sheet — ENSA's component commitments in particular may consume the very capacity a JV would need.</li>
+      <li><strong>Supplier nuclear-liability regimes</strong> in the target market can be a deal-breaker for US and French suppliers and must be resolved pre-signing.</li>
+    </ul>
+  </div>
+
+  <h3>Indicative structure</h3>
+  <p>Pair <strong>NAC (or GNS as the motivated seller)</strong> as licensor with <strong>a brownfield heavy-fabrication host</strong> holding cranes, waterfront access and existing certifications. Take a controlling but not total stake — never 50/50 — with control following the certificate. Take milestones on fabrication and factory acceptance testing, never on loading permission, which is the risk that killed Taiwan. Buy explicit worldwide export rights at signing rather than negotiating them later, when leverage has moved. And sequence deliberately: fabrication first, collaborative design second, own certificate third — the only route anyone has actually completed.</p>
+</section>
+
+<section id="s13">
+  <div class="sechead"><span class="secnum">XIII</span><div><h2>Risks and open questions</h2></div></div>
+
+  <h3>What would most change these conclusions</h3>
+  <table>
+    <thead><tr><th>Open item</th><th>Why it matters</th><th>What resolves it</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td><strong>Holtec's true revenue basis</strong> — $989m (12M to Mar-26) does not reconcile with the $577m FY2025 / $270m H1-2026 series</td><td>Drives market share, attribution and the entire value-capture conclusion</td><td>The S-1 financial statements themselves. Our reading is that $989m is the pre-carve-out basis including decommissioning <span class="c cI">I</span></td></tr>
+      <tr class="hi"><td><strong>Backlog composition</strong> — $10.8bn, of which only $0.5bn lands within 5 years</td><td>If most of it is SMR and Palisades rather than casks, the cask business is far smaller than headline figures suggest</td><td>Segment disclosure. The extreme back-loading is consistent with multi-decade storage service contracts</td></tr>
+      <tr><td>Field loading-services margin</td><td>The largest single profit share in the value chain (28%) and the least evidenced input</td><td>Campaign pricing from a utility rate case or procurement record</td></tr>
+      <tr><td>Cumulative installed-base split, Holtec vs Orano</td><td>Determines the true scale of the incumbency and the repackaging prize</td><td>The DOE/PNNL <em>Dry Storage Cask Inventory Assessment</em> tables</td></tr>
+      <tr><td>Whether Holtec supplies competitors' neutron absorber</td><td>If true, the deepest chokepoint in the industry sits inside one competitor</td><td>Certificate amendment records naming the absorber supplier</td></tr>
+      <tr><td>Any real licensing royalty rate</td><td>Every commercial term in Section IX is constructed, not observed</td><td>Management interviews; no public precedent disclosed terms</td></tr>
+      <tr><td>Whether metal-cask margins are genuinely high</td><td>Our bridge says 58% gross; the one metal-cask OEM we can see is loss-making</td><td>ENSA segment accounts</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Structural risks to any entry</h3>
+  <div class="box risk">
+    <div class="bl"><span class="glyph">▼</span> Ranked by likelihood × severity</div>
+    <ul>
+      <li><strong>Demand error.</strong> MES and addressable volume nearly coincide; a 20% demand shortfall makes the plant structurally loss-making with no recovery path.</li>
+      <li><strong>Permitting risk at the customer, not the plant.</strong> Taiwan proves hardware can be delivered and never loaded, for reasons outside the nuclear regulator's remit and often sub-national. Never take milestones on loading.</li>
+      <li><strong>The licensee-becomes-competitor dynamic</strong> — which is precisely why the best partners will not license, and why any deal you <em>can</em> get is with a party that has already accepted that risk or has nothing to lose.</li>
+      <li><strong>Canister degradation liability.</strong> Chloride-induced stress corrosion cracking on a ~12.7mm ventilated stainless boundary, with repackaging of the US fleet estimated "on the order of $20 billion" <span class="c cF">F</span>. A risk to incumbents' installed base — and simultaneously the sector's largest future services market.</li>
+      <li><strong>Transport licensing lag.</strong> Storage licences tracked rising burnup; transport licences did not, leaving a large share of the fleet legally stored with no established route to being moved <span class="c cE">E</span>.</li>
+      <li><strong>Repository or interim-storage policy reversal</strong> in either direction — an opening consolidated store creates a transport fleet build; a directly-disposable-canister ruling devalues installed designs.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sq">
+  <div class="sechead"><span class="secnum">A1</span><div><h2>The twenty-four questions, answered</h2></div></div>
+  <div style="columns:2;column-gap:38px" class="qacols">
+    <div class="qa"><div class="qq"><span class="qn">01</span>How large is the market today?</div><div class="qanswer">~$1.15bn (2025), range $0.85–1.55bn <span class="c cE">E</span>. Published figures of $2.3–2.4bn are not achievable at observed volumes and prices.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">02</span>How many casks are made annually?</div><div class="qanswer">~400 cask-type units worldwide <span class="c cE">E</span>; 202 loaded in the US in 2025 <span class="c cF">F</span>. Plus ~85 Canadian concrete modules and only ~10–20 reusable transport packages.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">03</span>Who controls the market?</div><div class="qanswer">Holtec, Orano TN, GNS, NAC and regionally ENSA, plus three closed state blocs. Holtec alone loaded 73.8% of US systems in 2025 <span class="c cF">F</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">04</span>How concentrated is it?</div><div class="qanswer">Three suppliers loaded 100% of US systems. No fourth supplier loaded a single unit. Effectively a triopoly in the only large open market.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">05</span>What are the key technologies?</div><div class="qanswer">Two architectures: the welded canister plus separate overpack (consumable, ~2.2× cheaper per assembly, wins open tenders) and the bolted metal dual-purpose cask (capital good, required where regulation demands a monitored double barrier).</div></div>
+    <div class="qa"><div class="qq"><span class="qn">06</span>How standardised across reactor designs?</div><div class="qanswer">Highly, within square-lattice LWR fuel — one certificate spans ten configurations and a basket variant costs $6–20m <span class="c cE">E</span>. Across VVER, CANDU, RBMK, AGR and advanced fuels, barely at all.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">07</span>Who owns the critical IP?</div><div class="qanswer">The certificate holders. Very little is patented; the clearest hard asset is Holtec's proprietary neutron-absorber composite. The only confirmed inter-vendor litigation was a trade-secret case, not a patent case <span class="c cF">F</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">08</span>How easily can IP and know-how transfer?</div><div class="qanswer">Patents easily, models and know-how slowly and with sustained support, QA pedigree in ~30 months. The certificate itself effectively does not transfer, and the customer reference base cannot be bought at all.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">09</span>Where are the production facilities?</div><div class="qanswer">Holtec (Camden, Pittsburgh, Orrville, Dahej); Orano (Cherbourg, Kernersville); ENSA (Maliaño); Kanadevia (Ariake); MHI (Kobe); Siempelkamp (Krefeld); Škoda (Plzeň). Almost all are inherited shipyard or heavy-electrical estate on deep water.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">10</span>How much capacity exists?</div><div class="qanswer">Ample — comfortably above ~400 units/yr of demand <span class="c cE">E</span>. Capacity is not the constraint; certificates and customer access are.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">11</span>What does a cask cost?</div><div class="qanswer">~$2.10m delivered for a canister system (~$1.5m hardware); ~$2.40m for a metal dual-purpose cask; $8–15m for a reusable transport package <span class="c cE">E</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">12</span>How have prices moved?</div><div class="qanswer">Broadly flat to gently rising in real terms, ~+0.5%/yr, as capability creep (higher burnup, higher capacity, tougher seismic and aircraft-impact requirements) offsets learning <span class="c cE">E</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">13</span>What drives price differences?</div><div class="qanswer">Architecture first (metal casks cost ~2.2× per assembly stored), then programme size against fixed licensing cost, then geography, order volume, first-of-a-kind engineering and bundled services.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">14</span>What is the manufacturing cost per cask?</div><div class="qanswer">~$1.29m COGS for a 37-assembly canister system, of which ~35% is material and ~25% labour and machining <span class="c cE">E</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">15</span>Realistic gross and EBITDA margins?</div><div class="qanswer">Hardware alone ~32% gross, ~21% EBITDA <span class="c cE">E</span>. An integrated OEM blends to 38–44% gross — corroborated by the market leader's disclosed 43.9% <span class="c cF">F</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">16</span>Who retains most of the margin?</div><div class="qanswer">The integrated OEM holding the certificate — ~70% of chain EBIT <span class="c cE">E</span>. The bottleneck foundry earns the least in the entire chain.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">17</span>How much capex to establish production?</div><div class="qanswer">Plant capex scales with volume, but the scale-invariant tolls dominate: $9–14m for QA certification and $22–79m for design/IP access depending on route <span class="c cE">E</span>.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">18</span>Minimum economic scale?</div><div class="qanswer">45–50 units/yr, and only brownfield, with a licensed design, at premium pricing. Every other configuration needs &gt;100/yr, which no open market supports.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">19</span>How long to establish local production?</div><div class="qanswer">~3.25 years to first delivery via a brownfield JV; ~5 licensed; ~7 independent. Certification, not construction, is the critical path.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">20</span>Is independent technology development rational?</div><div class="qanswer">No — not below roughly a 60-reactor captive fleet. The IP alone costs nearly as much as the factory, and origination takes 7–12 years and $150–400m against an incumbent amending for ~$3m in 18 months.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">21</span>Licensing or JV?</div><div class="qanswer">JV, brownfield — the only configuration that creates value. Licensing alone works only at premium pricing; pure fabrication is a poor destination but a proven starting point.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">22</span>Strongest potential partners?</div><div class="qanswer">On obtainability-adjusted ranking: NAC first (asset-light by design, proven by the Doosan deal), then GNS as a structurally motivated seller. Orano and Holtec score highest on capability and lowest on willingness.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">23</span>What would an attractive structure look like?</div><div class="qanswer">Asset-light licensor plus brownfield fabrication host; controlling but not total stake; never 50/50; control follows the certificate; milestones on factory acceptance, never on loading permission; worldwide export rights bought at signing.</div></div>
+    <div class="qa"><div class="qq"><span class="qn">24</span>Largest risks?</div><div class="qanswer">Demand error against a knife-edge MES; permitting risk at the customer rather than the plant; the licensee-becomes-competitor dynamic; and the canister-degradation liability sitting under the whole installed base.</div></div>
+  </div>
+</section>
+
+<section id="sm">
+  <div class="sechead"><span class="secnum">A2</span><div><h2>Method and evidence grade</h2></div></div>
+  <p>Eleven specialist workstreams were run independently, followed by a challenge layer and this synthesis. The process did not complete as designed, and the report states where that matters.</p>
+
+  <h3>What ran, and what did not</h3>
+  <table>
+    <thead><tr><th>Layer</th><th>Commissioned</th><th>Delivered</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Layer 1 — specialist research</td><td>11 workstreams across 8 agents</td><td>~66,000 words, all 8 files</td><td style="color:var(--green);font-weight:600">Complete</td></tr>
+      <tr><td>Workstream 8 — IP and regulation</td><td>Full scope</td><td>Blocked stub; partially rebuilt by the synthesis lead</td><td style="color:var(--red);font-weight:600">Partial</td></tr>
+      <tr><td>Layer 2 — challenge agents A–D</td><td>Fact check, financial, technical, competitive</td><td>Terminated by platform limits before writing; leads chased manually</td><td style="color:var(--red);font-weight:600">Not delivered</td></tr>
+      <tr><td>Layer 2 — challenge agent E</td><td>Source quality</td><td>Completed by the synthesis lead</td><td style="color:var(--green);font-weight:600">Complete</td></tr>
+      <tr><td>Reconciliation</td><td>Cross-workstream</td><td>12 items adjudicated; 3 corrections made to Layer 1</td><td style="color:var(--green);font-weight:600">Complete</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box unc">
+    <div class="bl"><span class="glyph">◆</span> The governing limitation</div>
+    <p>Network policy blocked direct document retrieval from every source attempted — regulator, government, court, filing and patent databases alike. <strong>No primary document was read in full.</strong> Every figure graded Tier 1 reached us as a search-engine summary of that document. This creates three specific exposures: transcription risk; loss of the footnotes, as-of dates and scope definitions that determine whether two figures are comparable; and no access to tables — which is exactly where the three documents that would close our largest gaps hold their answers.</p>
+  </div>
+
+  <h3>Corrections this process produced</h3>
+  <ul>
+    <li><strong>US 2025 loadings cut from 240 to 202</strong>, on the strength of a Tier 1 filing over a modelled reconstruction — reducing the global market estimate by ~6%.</li>
+    <li><strong>Lock-in reframed from vendor-level to architecture-level</strong>, on evidence that a second vendor's units are being proposed inside an existing competitor's installation.</li>
+    <li><strong>The brief's heavy-forging premise rejected</strong> — cask forgings are an order of magnitude below the reactor-vessel forgings that the capacity constraint describes.</li>
+    <li><strong>A claimed market-size convergence downgraded</strong>: two workstreams agreed within 4%, but both rested on the same unsourced price assumption. Presented as one estimate with its sensitivity, not as triangulation.</li>
+    <li><strong>The German installed base adjudicated on scope rather than averaged</strong> — company counts mix spent-fuel, vitrified-waste and research casks.</li>
+  </ul>
+
+  <h3>Conclusions ranked by evidentiary grade</h3>
+  <table>
+    <thead><tr><th>Conclusion</th><th class="n">Grade</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Value accrues to the licence-owning integrated OEM</td><td class="n" style="color:var(--green);font-weight:600">A−</td><td>Multiple independent routes including a natural experiment and the leader's disclosed margin</td></tr>
+      <tr><td>Holtec holds ~74% of US flow</td><td class="n" style="color:var(--green);font-weight:600">A−</td><td>Three converging Tier 1 framings</td></tr>
+      <tr><td>Market is ~$1.15bn, far below tracker claims</td><td class="n">B+</td><td>Bottom-up; trackers arithmetically refuted; ASP still ±30%</td></tr>
+      <tr><td>Regulatory approval outranks manufacturing as a barrier</td><td class="n">B</td><td>Strong structural logic; quantified timelines are estimates</td></tr>
+      <tr><td>Minimum efficient scale ~45–50 units/yr</td><td class="n">B−</td><td>Internally rigorous, built on estimated capex and price</td></tr>
+      <tr><td>Margins by value-chain position</td><td class="n" style="color:var(--amber);font-weight:600">C+</td><td>Bottom-up estimates; input prices unsourced; one unresolved contradiction</td></tr>
+      <tr><td>Installed base outside the US</td><td class="n" style="color:var(--amber);font-weight:600">C</td><td>Country-by-country inference, low confidence throughout</td></tr>
+      <tr><td>Licensing and JV commercial terms</td><td class="n" style="color:var(--red);font-weight:600">D</td><td>No precedent disclosed terms. Any range shown is constructed, not observed</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Source tiering</h3>
+  <p><strong>Tier 1</strong> regulator, government, court, utility or company filing · <strong>Tier 2</strong> industry association, academic, credible industry publication · <strong>Tier 3</strong> press release, trade media, database · <strong>Tier 4</strong> unverified market report or aggregator. Tier 4 sources appear in this report only where they are being refuted. Manufacturer claims are coded <span class="c cM">M</span> throughout and are never presented as verified fact — a verified manufacturer claim remains a verified <em>claim</em>.</p>
+</section>
+
+<footer style="padding:36px 0 0;border-top:2px solid var(--ink);margin-top:20px">
+  <p class="mono" style="font-size:10.5px;color:var(--ink-3);max-width:none">Prepared as a multi-workstream industry and strategic entry assessment. All monetary figures in constant 2025 US dollars unless stated. Estimates, inferences and manufacturer claims are coded inline and are not facts. This document analyses public information only; it is not investment advice, and no representation is made that any figure would survive access to the primary documents named in Section XIII.</p>
+</footer>
+
+<style>@media(max-width:820px){.qacols{columns:1!important}}</style>
+</div></main>
+</div>
